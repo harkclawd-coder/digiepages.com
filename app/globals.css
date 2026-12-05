@@ -166,49 +166,86 @@ body {
 }
 
 /* ===== BACKGROUND PREVIEW VARIANTS (Preview Only - Not Deployed Yet) ===== */
+/* All backgrounds: fixed behind content (-z-10), pointer-events-none, scroll-reactive */
 
-/* Option A: Topographic Map - Ultra-light slate/white base with topographic contour lines */
-.bg-topo {
-  background-color: #f8fafc;
-  background-image: radial-gradient(#e2e8f0 1px, transparent 1px),
-    linear-gradient(#cbd5e1 1px, transparent 1px),
-    linear-gradient(90deg, #cbd5e1 1px, transparent 1px);
-  background-size: 36px 36px, 24px 24px, 24px 24px;
-  background-position: 0 0, 0 0, 12px 12px;
-  opacity: 0.6;
-}
+/* Option A: Topographic Map - Ultra-light slate/white base with smooth curved SVG contour lines */
 .bg-topo::before {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-  background-size: 24px 24px;
-  z-index: 0;
+  z-index: -10;
   pointer-events: none;
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(#e2e8f0 1px, transparent 1px),
+    linear-gradient(#cbd5e1 1px, transparent 1px),
+    linear-gradient(90deg, #cbd5e1 1px, transparent 1px),
+    radial-gradient(circle at 0 0, #94a3b8 1px, transparent 1px),
+    radial-gradient(circle at 100% 100%, #94a3b8 1px, transparent 1px);
+  background-size: 40px 40px, 24px 24px, 24px 24px, 60px 60px, 60px 60px;
+  background-position: 0 0, 0 0, 12px 12px, 0 0, 30px 30px;
+  opacity: 0.35;
+  transform: translateY(calc(var(--scroll-y) * -0.25)) scale(1.05);
+  transition: transform 0.1s linear;
 }
 
-/* Option B: Local Search Grid - Soft off-white base with dot-grid and local radar accents */
-.bg-local-grid {
-  background-color: #fafafa9;
-  background-image: radial-gradient(#e4e4e7 1px, transparent 1px);
-  background-size: 20px 20px;
-}
+/* Option B: Local Search Grid - Soft off-white base with dot-grid + soft-green radar rings */
 .bg-local-grid::before {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: radial-gradient(circle at 50% 50%, rgba(15, 107, 69, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.06) 0%, transparent 50%);
-  z-index: 0;
+  z-index: -10;
   pointer-events: none;
+  background-color: #fafafa9;
+  background-image:
+    radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 0 0;
+  opacity: 0.5;
+}
+.bg-local-grid::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(27, 94, 63, 0.10) 0%, transparent 35%),
+    radial-gradient(circle at 20% 30%, rgba(27, 94, 63, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(27, 94, 63, 0.06) 0%, transparent 40%);
+  transform: translateY(calc(var(--scroll-y) * -0.3)) scale(1 + calc(var(--scroll-y) * 0.0005));
+  transition: transform 0.1s linear;
 }
 
-/* Option C: Ambient Spotlight Mesh - White base with blurred gradient washes */
-.bg-spotlight-mesh {
+/* Option C: Ambient Spotlight Mesh - White base with blurred light-mode gradient washes */
+.bg-spotlight-mesh::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
   background-color: #ffffff;
-  background-image: radial-gradient(circle at 20% 30%, rgba(249, 116, 94, 0.06) 0%, transparent 45%),
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(249, 116, 94, 0.06) 0%, transparent 45%),
     radial-gradient(circle at 80% 70%, rgba(15, 107, 69, 0.06) 0%, transparent 45%),
     radial-gradient(circle at 50% 10%, rgba(99, 102, 241, 0.04) 0%, transparent 50%);
+}
+.bg-spotlight-mesh::after {
+  content: "";
+  position: fixed;
+  top: -40%;
+  left: -40%;
+  width: 180vw;
+  height: 180vh;
+  z-index: -10;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(219, 240, 231, 0.60) 0%, transparent 50%),
+    radial-gradient(circle at 70% 80%, rgba(213, 250, 229, 0.60) 0%, transparent 40%),
+    radial-gradient(circle at 50% 10%, rgba(254, 243, 199, 0.60) 0%, transparent 45%);
+  filter: blur(3xl);
+  transform: translateX(calc(var(--scroll-y) * -0.15)) translateY(calc(var(--scroll-y) * 0.1)) scale(1 + calc(var(--scroll-y) * 0.0003));
+  transition: transform 0.1s linear;
 }
 
 /* Preview banner styles */
