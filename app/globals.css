@@ -158,16 +158,15 @@ body {
   display: none;
 }
 
-/* Ellipse badge for the wordmark. Wider than tall, so it is not a circle or a square.
-   The gold halo is box-shadow only, so the SVG stays sharp. */
+/* Near-round badge. The gold halo is box-shadow only, so the SVG stays sharp. */
 .logo-oval {
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 7.25rem;
-  height: 3.35rem;
+  width: 7rem;
+  height: 6.5rem;
   border-radius: 50%;
   background: #daf0e7;
   box-shadow:
@@ -177,8 +176,8 @@ body {
   animation: logo-halo 4.2s ease-in-out infinite;
 }
 .logo-oval-art {
-  height: 2.15rem;
-  width: 2.15rem;
+  height: 4.25rem;
+  width: 4.25rem;
   max-width: none;
 }
 @keyframes logo-halo {
@@ -196,17 +195,6 @@ body {
       0 0 46px 14px rgba(255, 210, 96, 0.4);
   }
 }
-@media (max-width: 380px) {
-  .logo-oval {
-    width: 6.4rem;
-    height: 3rem;
-  }
-  .logo-oval-art {
-    height: 1.9rem;
-    width: 1.9rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
