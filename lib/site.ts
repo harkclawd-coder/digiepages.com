@@ -132,10 +132,6 @@ export const SERVICES: Service[] = [
         a: "There is no fixed schedule for rankings. We share the work underway and what is changing on the profile and pages."
       },
       {
-        q: "Do I need to keep paying monthly?",
-        a: "Yes. The profile and pages need ongoing work as competitors and Google change."
-      },
-      {
         q: "What if I already have a Google Business Profile?",
         a: "We audit and optimize your existing profile, fixing issues and enhancing what's already working."
       }
@@ -560,115 +556,6 @@ export const INDUSTRIES: Industry[] = [
   },
 ];
 
-export type PlanId = "listings" | "growth" | "leads" | "network";
-
-export type Plan = {
-  id: PlanId;
-  name: string;
-  blurb: string;
-  monthly: number | null;
-  featured?: boolean;
-  cta: string;
-  highlights: string[];
-};
-
-export const PLANS: Plan[] = [
-  {
-    id: "listings",
-    name: "Local Listings",
-    blurb: "Get your foundation right: clean listings and a complete profile.",
-    monthly: 199,
-    cta: SITE.cta,
-    highlights: [
-      "Visibility audit",
-      "Listing cleanup",
-      "Google Business Profile setup",
-      "Monthly report",
-    ],
-  },
-  {
-    id: "growth",
-    name: "Local Growth",
-    blurb: "Everything in Listings plus ongoing profile work and landing pages.",
-    monthly: 599,
-    featured: true,
-    cta: SITE.cta,
-    highlights: [
-      "Weekly posts and seasonal campaigns",
-      "Review generation and response",
-      "Landing pages with schema",
-      "Quarterly strategy review",
-    ],
-  },
-  {
-    id: "leads",
-    name: "Local Leads",
-    blurb: "Everything in Growth plus managed local ads and call attribution.",
-    monthly: 1199,
-    cta: SITE.cta,
-    highlights: [
-      "Local Services and Maps campaigns",
-      "Meta geo-targeted creative",
-      "Call tracking and attribution",
-      "Dedicated strategist",
-    ],
-  },
-  {
-    id: "network",
-    name: "Multi-Location",
-    blurb: "For a local service business with more than one location.",
-    monthly: null,
-    cta: "Talk to sales",
-    highlights: [],
-  },
-];
-
-export type MatrixValue = boolean | string;
-export type MatrixGroup = {
-  group: string;
-  rows: { label: string; values: [MatrixValue, MatrixValue, MatrixValue, MatrixValue] }[];
-};
-
-export const MATRIX: MatrixGroup[] = [
-  {
-    group: "Visibility",
-    rows: [
-      { label: "Local visibility audit", values: [true, true, true, true] },
-      { label: "Listing cleanup", values: [true, true, true, true] },
-      { label: "Landing pages", values: [false, true, true, true] },
-      { label: "Entity schema markup", values: [false, true, true, true] },
-      { label: "AI-crawler readiness (llms.txt, sitemaps)", values: [false, true, true, true] },
-    ],
-  },
-  {
-    group: "Google Business Profile",
-    rows: [
-      { label: "Setup, verification, and cleanup", values: [true, true, true, true] },
-      { label: "Weekly posts and seasonal campaigns", values: [false, true, true, true] },
-      { label: "Review generation and response", values: [false, true, true, true] },
-      { label: "Q&A and photo management", values: [false, true, true, true] },
-    ],
-  },
-  {
-    group: "Advertising",
-    rows: [
-      { label: "Local Services Ads", values: [false, false, true, true] },
-      { label: "Maps and Search local campaigns", values: [false, false, true, true] },
-      { label: "Meta and Instagram geo-targeted", values: [false, false, true, true] },
-      { label: "Call tracking and attribution", values: [false, false, true, true] },
-    ],
-  },
-  {
-    group: "Reporting and support",
-    rows: [
-      { label: "Monthly report", values: [true, true, true, true] },
-      { label: "Quarterly strategy review", values: [false, true, true, true] },
-      { label: "Dedicated strategist", values: [false, false, true, true] },
-      { label: "Location and region roll-up reporting", values: [false, false, false, true] },
-    ],
-  },
-];
-
 export const HOME_FAQS = [
   {
     q: "What does DigiePages do?",
@@ -689,24 +576,5 @@ export const HOME_FAQS = [
   {
     q: "Do you use AI?",
     a: "We use automation for scale, such as drafting posts and generating schema, and a person reviews the output. Our landing pages are also built to be readable by AI assistants.",
-  },
-];
-
-export const PRICING_FAQS = [
-  {
-    q: "Is ad spend included in the plan price?",
-    a: "No. Ad spend is paid directly to the ad platform and is separate from our management fee.",
-  },
-  {
-    q: "What is the difference between Growth and Leads?",
-    a: "Growth covers your listings, profile, reviews, and landing pages. Leads adds managed local ads and call tracking so you can see which channel produced each call.",
-  },
-  {
-    q: "Is pricing per location?",
-    a: "Plans are priced for a single location. A business with more than one location can ask about the Multi-Location plan.",
-  },
-  {
-    q: "How fast can we start?",
-    a: "The free audit is a short call with our founder, who walks you through your results. We agree timing for profile work, ads, and landing pages before they start.",
   },
 ];

@@ -9,7 +9,6 @@
 - [Lead Attribution](https://digiepages.com/services/lead-attribution): call tracking and channel reporting.
 
 ## Key pages
-- [Pricing](https://digiepages.com/pricing)
 - [How it works](https://digiepages.com/how-it-works)
 - [Industries](https://digiepages.com/industries)
 - [Blog](https://digiepages.com/blog)
