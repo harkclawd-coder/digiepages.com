@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'document.documentElement.dataset.bg||(document.documentElement.dataset.bg="beams")',
+              'document.documentElement.dataset.bg||(document.documentElement.dataset.bg="radar")',
           }}
         />
         <JsonLd data={[organizationLd, websiteLd]} />

@@ -12,7 +12,7 @@ const OPTIONS: { id: BgId; label: string; dot: string }[] = [
 ];
 
 export function BackgroundPreview() {
-  const [active, setActive] = useState<BgId>("beams");
+  const [active, setActive] = useState<BgId>("radar");
   const [hover, setHover] = useState<BgId | null>(null);
   const shown = hover ?? active;
 

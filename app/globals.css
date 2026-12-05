@@ -158,7 +158,7 @@ body {
   display: none;
 }
 
-/* Near-round badge. The gold halo is box-shadow only, so the SVG stays sharp. */
+/* Near-round badge. No glow. */
 .logo-oval {
   position: relative;
   display: inline-flex;
@@ -169,31 +169,11 @@ body {
   height: 6.5rem;
   border-radius: 50%;
   background: #daf0e7;
-  box-shadow:
-    0 0 0 1px rgba(214, 158, 24, 0.45),
-    0 0 16px 3px rgba(245, 176, 42, 0.55),
-    0 0 34px 8px rgba(255, 198, 72, 0.32);
-  animation: logo-halo 4.2s ease-in-out infinite;
 }
 .logo-oval-art {
   height: 4.25rem;
   width: 4.25rem;
   max-width: none;
-}
-@keyframes logo-halo {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 1px rgba(214, 158, 24, 0.4),
-      0 0 14px 2px rgba(245, 176, 42, 0.42),
-      0 0 28px 6px rgba(255, 198, 72, 0.22);
-  }
-  50% {
-    box-shadow:
-      0 0 0 1px rgba(232, 176, 36, 0.7),
-      0 0 22px 6px rgba(255, 186, 48, 0.72),
-      0 0 46px 14px rgba(255, 210, 96, 0.4);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -202,12 +182,9 @@ body {
   .grain::after {
     display: none;
   }
-  .logo-oval {
-    animation: none;
-  }
 }
 
-/* Homepage background preview. Default is data-bg=beams (option C). The layer is fixed,
+/* Homepage background preview. Default is data-bg=radar (option A). The layer is fixed,
    pointer-events none, and z-index -1 inside body's isolate context, so it sits
    above the page fill and under the content. --scroll-y is a unitless pixel count. */
 .bg-preview {
