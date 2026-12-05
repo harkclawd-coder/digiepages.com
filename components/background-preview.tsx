@@ -7,11 +7,10 @@ export function BackgroundPreview() {
   const scrollY = useRef(0);
 
   useEffect(() => {
-    // Remove all background classes first
     document.documentElement.classList.remove(
-      "bg-topo",
-      "bg-local-grid",
-      "bg-spotlight-mesh",
+      "bg-radar-map",
+      "bg-city-grid",
+      "bg-spotlight-beams",
     );
     if (active !== "none") {
       document.documentElement.classList.add(active);
@@ -47,9 +46,9 @@ export function BackgroundPreview() {
           className={`preview-option ${active === "none" ? "active" : ""}`}
           onMouseEnter={() => {
             document.documentElement.classList.remove(
-              "bg-topo",
-              "bg-local-grid",
-              "bg-spotlight-mesh",
+              "bg-radar-map",
+              "bg-city-grid",
+              "bg-spotlight-beams",
             );
           }}
           onMouseLeave={() => {
@@ -59,76 +58,76 @@ export function BackgroundPreview() {
           <span className="preview-dot" /> None
         </button>
         <button
-          onClick={() => setActive("bg-topo")}
-          className={`preview-option ${active === "bg-topo" ? "active" : ""}`}
+          onClick={() => setActive("bg-radar-map")}
+          className={`preview-option ${active === "bg-radar-map" ? "active" : ""}`}
           onMouseEnter={() => {
             document.documentElement.classList.remove(
-              "bg-topo",
-              "bg-local-grid",
-              "bg-spotlight-mesh",
+              "bg-radar-map",
+              "bg-city-grid",
+              "bg-spotlight-beams",
             );
-            document.documentElement.classList.add("bg-topo");
+            document.documentElement.classList.add("bg-radar-map");
           }}
           onMouseLeave={() => {
-            if (active !== "bg-topo") {
+            if (active !== "bg-radar-map") {
               document.documentElement.classList.remove(
-                "bg-topo",
-                "bg-local-grid",
-                "bg-spotlight-mesh",
+                "bg-radar-map",
+                "bg-city-grid",
+                "bg-spotlight-beams",
               );
               if (active) document.documentElement.classList.add(active);
             }
           }}
         >
-          <span className="preview-dot a" /> A: Topographic Map
+          <span className="preview-dot a" /> A: Local Radar & Map Pins
         </button>
         <button
-          onClick={() => setActive("bg-local-grid")}
-          className={`preview-option ${active === "bg-local-grid" ? "active" : ""}`}
+          onClick={() => setActive("bg-city-grid")}
+          className={`preview-option ${active === "bg-city-grid" ? "active" : ""}`}
           onMouseEnter={() => {
             document.documentElement.classList.remove(
-              "bg-topo",
-              "bg-local-grid",
-              "bg-spotlight-mesh",
+              "bg-radar-map",
+              "bg-city-grid",
+              "bg-spotlight-beams",
             );
-            document.documentElement.classList.add("bg-local-grid");
+            document.documentElement.classList.add("bg-city-grid");
           }}
           onMouseLeave={() => {
-            if (active !== "bg-local-grid") {
+            if (active !== "bg-city-grid") {
               document.documentElement.classList.remove(
-                "bg-topo",
-                "bg-local-grid",
-                "bg-spotlight-mesh",
+                "bg-radar-map",
+                "bg-city-grid",
+                "bg-spotlight-beams",
               );
               if (active) document.documentElement.classList.add(active);
             }
           }}
         >
-          <span className="preview-dot b" /> B: Local Search Grid
+          <span className="preview-dot b" /> B: Interactive City Street & Map Grid
         </button>
         <button
-          onClick={() => setActive("bg-spotlight-mesh")}
-          className={`preview-option ${active === "bg-spotlight-mesh" ? "active" : ""}`}
+          onClick={() => setActive("bg-spotlight-beams")}
+          className={`preview-option ${active === "bg-spotlight-beams" ? "active" : ""}`}
           onMouseEnter={() => {
             document.documentElement.classList.remove(
-              "bg-topo",
-              "bg-local-grid",
-              "bg-spotlight-mesh",
+              "bg-radar-map",
+              "bg-city-grid",
+              "bg-spotlight-beams",
             );
-            document.documentElement.classList.add("bg-spotlight-mesh");
+            document.documentElement.classList.add("bg-spotlight-beams");
           }}
           onMouseLeave={() => {
-            if (active !== "bg-spotlight-mesh") {
+            if (active !== "bg-spotlight-beams") {
               document.documentElement.classList.remove(
-                "bg-topo",
-                "bg-local-grid",
-                "bg-spotlight-mesh",
+                "bg-radar-map",
+                "bg-city-grid",
+                "bg-spotlight-beams",
               );
               if (active) document.documentElement.classList.add(active);
             }
           }}
         >
-          <span className="preview-dot c" /> C: Ambient Spotlight Mesh
+          <span className="preview-dot c" /> C: Spotlight Beams & Floating Metric Cards
         </button>
       </div>
     </div>

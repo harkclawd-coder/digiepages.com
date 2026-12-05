@@ -17,7 +17,7 @@ export default function Home() {
       <BackgroundPreview />
       <JsonLd data={faqLd(HOME_FAQS)} />
 
-      <section className="mx-auto grid max-w-7xl items-center gap-14 px-4 pb-20 pt-12 md:px-8 lg:min-h-[calc(100dvh-6rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:pb-28 lg:pt-10">
+      <section className="mx-auto grid max-w-7xl items-center gap-14 px-4 pb-20 pt-12 md:px-8 lg:min-h-[calc(100dvh-6rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:pb-28 lg:pt-10 bg-white/60 backdrop-blur-[2px]">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium text-muted">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -46,7 +46,7 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section aria-label="Results" className="border-y border-line">
+      <section aria-label="Results" className="border-y border-line bg-white/60 backdrop-blur-[2px]">
         <dl className="mx-auto grid max-w-7xl divide-y divide-line px-4 md:grid-cols-3 md:divide-x md:divide-y-0 md:px-8">
           {STATS.map((s) => (
             <div key={s.label} className="py-10 md:px-10 md:first:pl-0 md:last:pr-0">
@@ -59,7 +59,7 @@ export default function Home() {
         </dl>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-36">
+      <section className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-36 bg-white/60 backdrop-blur-[2px]">
         <Reveal blur>
           <h2 className="max-w-[18ch] text-balance text-[2.1rem] font-semibold leading-tight tracking-[-0.035em] md:text-[3.5rem]">
             Three pillars. One goal: more customers through your door.
@@ -126,7 +126,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-36">
+      <section className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-36 bg-white/60 backdrop-blur-[2px]">
         <Reveal blur>
           <h2 className="max-w-[18ch] text-balance text-[2.1rem] font-semibold leading-tight tracking-[-0.035em] md:text-[3.5rem]">
             Marketing discipline. Startup speed.
@@ -148,7 +148,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-surface-2">
+      <section className="border-y border-line bg-surface-2 bg-white/60 backdrop-blur-[2px]">
         <div className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-28">
           <Reveal blur>
             <h2 className="max-w-[22ch] text-balance text-[2.1rem] font-semibold leading-tight tracking-[-0.035em] md:text-[3.5rem]">
@@ -175,7 +175,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-14 px-4 py-24 md:px-8 md:py-36 lg:grid-cols-[0.8fr_1.2fr]">
+      <section className="mx-auto grid max-w-7xl gap-14 px-4 py-24 md:px-8 md:py-36 lg:grid-cols-[0.8fr_1.2fr] bg-white/60 backdrop-blur-[2px]">
         <Reveal>
           <h2 className="text-balance text-[2.1rem] font-semibold leading-tight tracking-[-0.035em] md:text-[3.5rem]">
             Questions, answered
