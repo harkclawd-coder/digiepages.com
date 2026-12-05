@@ -164,3 +164,69 @@ body {
     display: none;
   }
 }
+
+/* ===== BACKGROUND PREVIEW VARIANTS (Preview Only - Not Deployed Yet) ===== */
+
+/* Option A: Topographic Map - Ultra-light slate/white base with topographic contour lines */
+.bg-topo {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#e2e8f0 1px, transparent 1px),
+    linear-gradient(#cbd5e1 1px, transparent 1px),
+    linear-gradient(90deg, #cbd5e1 1px, transparent 1px);
+  background-size: 36px 36px, 24px 24px, 24px 24px;
+  background-position: 0 0, 0 0, 12px 12px;
+  opacity: 0.6;
+}
+.bg-topo::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Option B: Local Search Grid - Soft off-white base with dot-grid and local radar accents */
+.bg-local-grid {
+  background-color: #fafafa9;
+  background-image: radial-gradient(#e4e4e7 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.bg-local-grid::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle at 50% 50%, rgba(15, 107, 69, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.06) 0%, transparent 50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Option C: Ambient Spotlight Mesh - White base with blurred gradient washes */
+.bg-spotlight-mesh {
+  background-color: #ffffff;
+  background-image: radial-gradient(circle at 20% 30%, rgba(249, 116, 94, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(15, 107, 69, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 50% 10%, rgba(99, 102, 241, 0.04) 0%, transparent 50%);
+}
+
+/* Preview banner styles */
+.preview-banner {
+  @apply fixed top-4 right-4 z-50 flex flex-col gap-2 px-4 py-2 bg-white/90 backdrop-blur-md rounded-full border border-line shadow-lg text-xs font-medium text-ink;
+}
+.preview-option {
+  @apply flex items-center gap-2 cursor-pointer p-2 rounded-md hover:bg-accent-soft transition-colors duration-200;
+}
+.preview-option.active {
+  @apply bg-accent text-white;
+}
+.preview-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.preview-dot.a { background: #f8fafc; }
+.preview-dot.b { background: #fafafa9; }
+.preview-dot.c { background: #ffffff; }
+
