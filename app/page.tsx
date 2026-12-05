@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Phone } from "@phosphor-icons/react/ssr";
-import { HOME_FAQS, INDUSTRIES, SERVICES, SITE, STATS, STEPS } from "@/lib/site";
+import { AUDIT_NOTE, HOME_FAQS, INDUSTRIES, SERVICES, SITE, STEPS, VALUE_POINTS } from "@/lib/site";
 import { faqLd } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { Button } from "@/components/button";
@@ -40,20 +40,19 @@ export default function Home() {
             <Button href="/contact" arrow>{SITE.cta}</Button>
             <Button href="/services" variant="ghost">Explore services</Button>
           </div>
+          <p className="mt-3 max-w-[46ch] text-sm leading-snug text-muted">{AUDIT_NOTE}</p>
         </div>
         <Reveal delay={0.1} blur>
           <MapPack />
         </Reveal>
       </section>
 
-      <section aria-label="Results" className="border-y border-line bg-white/60 backdrop-blur-[2px]">
+      <section aria-label="What we do" className="border-y border-line bg-white/60 backdrop-blur-[2px]">
         <dl className="mx-auto grid max-w-7xl divide-y divide-line px-4 md:grid-cols-3 md:divide-x md:divide-y-0 md:px-8">
-          {STATS.map((s) => (
-            <div key={s.label} className="py-10 md:px-10 md:first:pl-0 md:last:pr-0">
-              <dd className="font-mono text-5xl font-semibold tracking-tighter tabular-nums md:text-6xl">
-                {s.value}
-              </dd>
-              <dt className="mt-2 text-[15px] text-muted">{s.label}</dt>
+          {VALUE_POINTS.map((s) => (
+            <div key={s.title} className="py-10 md:px-10 md:first:pl-0 md:last:pr-0">
+              <dt className="text-xl font-semibold tracking-tight">{s.title}</dt>
+              <dd className="mt-2 text-[15px] leading-relaxed text-muted">{s.body}</dd>
             </div>
           ))}
         </dl>
@@ -129,7 +128,7 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-36 bg-white/60 backdrop-blur-[2px]">
         <Reveal blur>
           <h2 className="max-w-[18ch] text-balance text-[2.1rem] font-semibold leading-tight tracking-[-0.035em] md:text-[3.5rem]">
-            Marketing discipline. Startup speed.
+            How a local engagement runs.
           </h2>
         </Reveal>
         <ol className="mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
@@ -197,8 +196,8 @@ export default function Home() {
               Ready to own your local market?
             </h2>
             <p className="mt-5 max-w-[52ch] text-lg leading-relaxed opacity-75">
-              We work with agencies, franchises, multi-location brands, and
-              single-location owners.
+              We work with lead-driven local service businesses in Canada, such as
+              home services, roofers, law firms, and immigration consultants.
             </p>
             <div className="mt-9">
               <Link
@@ -207,6 +206,7 @@ export default function Home() {
               >
                 {SITE.cta}
               </Link>
+              <p className="mt-3 max-w-[40ch] text-sm leading-snug text-paper/80">{AUDIT_NOTE}</p>
             </div>
           </div>
         </div>

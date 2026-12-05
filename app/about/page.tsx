@@ -1,4 +1,4 @@
-import { STATS } from "@/lib/site";
+import { VALUE_POINTS } from "@/lib/site";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
@@ -7,7 +7,7 @@ import { CtaBand } from "@/components/cta-band";
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "DigiePages combines 15+ years of marketing experience with a modern stack to help local businesses get found, chosen, and trusted.",
+    "DigiePages helps lead-driven local service businesses in Canada get found, chosen, and trusted.",
   path: "/about",
 });
 
@@ -29,21 +29,21 @@ export default function AboutPage() {
             real leads.
           </p>
           <p>
-            We work with agencies, franchises, multi-location brands, and
-            ambitious single-location owners. Our approach is simple: measure
-            what matters, ship quickly, and keep improving.
+            We work with lead-driven local service businesses in Canada, such as
+            home services, roofers, law firms, and immigration consultants. Our
+            approach is simple: measure what matters and keep improving.
           </p>
         </div>
         <dl className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line">
-          {STATS.map((s) => (
-            <div key={s.label} className="bg-surface p-6">
-              <dd className="font-mono text-4xl font-semibold tracking-tighter tabular-nums">{s.value}</dd>
-              <dt className="mt-1 text-[15px] text-muted">{s.label}</dt>
+          {VALUE_POINTS.map((s) => (
+            <div key={s.title} className="bg-surface p-6">
+              <dt className="text-lg font-semibold tracking-tight">{s.title}</dt>
+              <dd className="mt-1 text-[15px] leading-relaxed text-muted">{s.body}</dd>
             </div>
           ))}
         </dl>
       </section>
-      <CtaBand title="Let's talk about your local market." />
+      <CtaBand title="Start with a free audit." />
     </>
   );
 }

@@ -9,7 +9,7 @@ import { CtaBand } from "@/components/cta-band";
 export const metadata = pageMetadata({
   title: "Industries we serve",
   description:
-    "Local marketing for restaurants, home services, dental and medical practices, legal and professional firms, automotive shops, and multi-location brands.",
+    "Local marketing for home services, dental and medical practices, law firms, immigration consultants, and automotive shops in Canada.",
   path: "/industries",
 });
 
@@ -43,7 +43,7 @@ export default function IndustriesPage() {
           ))}
         </ul>
       </section>
-      <CtaBand title="Don't see your industry? We likely serve it." />
+      <CtaBand title="Run a lead-driven local service business? Start with a free audit." />
     </>
   );
 }

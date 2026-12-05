@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Phone } from "@phosphor-icons/react";
-import { INDUSTRIES, SERVICES, SITE } from "@/lib/site";
+import { AUDIT_NOTE, INDUSTRIES, SERVICES, SITE } from "@/lib/site";
 import { Logo } from "./logo";
 
 const col = "text-[15px] text-muted transition-colors duration-300 hover:text-ink";
@@ -18,7 +18,7 @@ export function Footer() {
                 <Logo />
                 <p className="mt-5 text-[15px] leading-relaxed text-muted">
                   Hyper-local, local, regional, and national marketing for
-                  local businesses. Paid ads, local SEO, and lead generation.
+                  lead-driven local service businesses in Canada.
                 </p>
                 <div className="mt-4 flex items-center gap-2">
                   <Phone size={16} className="text-accent-text" />
@@ -30,6 +30,7 @@ export function Footer() {
                 >
                   {SITE.cta}
                 </Link>
+                <p className="mt-3 text-sm leading-snug text-muted">{AUDIT_NOTE}</p>
               </div>
               <nav aria-label="Services">
                 <h2 className="text-sm font-semibold">Services</h2>

@@ -4,6 +4,7 @@ import { useId, useState, useEffect } from "react";
 import { animate, useMotionValue, useTransform, motion } from "motion/react";
 import Link from "next/link";
 import { Check } from "@phosphor-icons/react";
+import { AUDIT_NOTE } from "@/lib/site";
 
 const CHECKS = [
   { id: "claimed", label: "My Google Business Profile is claimed and verified", weight: 20 },
@@ -121,6 +122,7 @@ export function VisibilityCheck() {
             <p className="mt-3 text-sm text-muted">
               A quick self-check, not a full audit.
             </p>
+            <p className="mt-1 text-sm leading-snug text-muted">{AUDIT_NOTE}</p>
           </div>
         </div>
       </div>

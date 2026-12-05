@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { MapPin, Phone, Star } from "@phosphor-icons/react";
+import { MapPin, Phone } from "@phosphor-icons/react";
 
 const LISTINGS = [
-  { id: "a", name: "Harbor Street Plumbing", meta: "Plumber · Open now", x: 28, y: 34, rating: "4.9" },
-  { id: "b", name: "Northside Dental Care", meta: "Dentist · Closes 6 PM", x: 62, y: 26, rating: "4.8" },
-  { id: "c", name: "Mill Road Kitchen", meta: "Restaurant · Open now", x: 48, y: 64, rating: "4.7" },
+  { id: "a", name: "Example plumbing company", meta: "Home services · Example", x: 28, y: 34 },
+  { id: "b", name: "Example law firm", meta: "Legal · Example", x: 62, y: 26 },
+  { id: "c", name: "Example roofing company", meta: "Home services · Example", x: 48, y: 64 },
 ] as const;
 
 export function MapPack() {
@@ -55,7 +55,7 @@ export function MapPack() {
             );
           })}
           <div className="absolute bottom-4 left-4 rounded-full bg-paper/90 px-3 py-1 text-xs text-muted backdrop-blur">
-            Example results
+            Illustrative example
           </div>
         </div>
 
@@ -75,10 +75,7 @@ export function MapPack() {
                 >
                   <span>
                     <span className="block font-medium">{l.name}</span>
-                    <span className="mt-0.5 flex items-center gap-2 text-sm text-muted">
-                      <Star size={14} weight="fill" className="text-accent-text" />
-                      {l.rating} · {l.meta}
-                    </span>
+                    <span className="mt-0.5 block text-sm text-muted">{l.meta}</span>
                   </span>
                   <span
                     className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${
