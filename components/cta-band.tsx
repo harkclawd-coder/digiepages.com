@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/site";
+import { AUDIT_NOTE, SITE } from "@/lib/site";
 import { Button } from "./button";
 
 export function CtaBand({ title }: { title: string }) {
@@ -13,14 +13,17 @@ export function CtaBand({ title }: { title: string }) {
           <h2 className="max-w-[24ch] text-balance text-3xl font-semibold tracking-[-0.03em] md:text-5xl">
             {title}
           </h2>
-          <div className="shrink-0 rounded-full bg-paper p-0.5">
-            <Button
-              href="/contact"
-              arrow
-              className="!bg-paper !text-ink shadow-none hover:!bg-white"
-            >
-              {SITE.cta}
-            </Button>
+          <div className="shrink-0">
+            <div className="rounded-full bg-paper p-0.5">
+              <Button
+                href="/contact"
+                arrow
+                className="!bg-paper !text-ink shadow-none hover:!bg-white"
+              >
+                {SITE.cta}
+              </Button>
+            </div>
+            <p className="mt-3 max-w-[28ch] text-sm leading-snug text-paper/80">{AUDIT_NOTE}</p>
           </div>
         </div>
       </div>

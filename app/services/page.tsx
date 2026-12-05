@@ -19,7 +19,7 @@ export default function ServicesPage() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])} />
       <PageHeader
         title="Everything a local business needs to be found, chosen, and trusted"
-        intro="Four services that work on their own and compound together."
+        intro="Pick a service, or combine them. Each one is described on its own page."
         crumbs={[{ name: "Services", href: "/services" }]}
       />
       <section className="mx-auto max-w-7xl px-5 pb-24 md:px-8">

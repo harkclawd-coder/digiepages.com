@@ -2,7 +2,6 @@ import type { Icon } from "@phosphor-icons/react";
 import {
   Buildings,
   Car,
-  ForkKnife,
   MapTrifold,
   Megaphone,
   Scales,
@@ -25,6 +24,9 @@ export const SITE = {
   cta: "Get a free audit",
 } as const;
 
+export const AUDIT_NOTE =
+  "Free, no card needed. We go through your results with you on a short call with our founder.";
+
 export const NAV = [
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
@@ -32,10 +34,19 @@ export const NAV = [
   { label: "Blog", href: "/blog" },
 ] as const;
 
-export const STATS = [
-  { value: "15+", label: "Years of marketing experience" },
-  { value: "500+", label: "Local clients served" },
-  { value: "3×", label: "Average lead increase" },
+export const VALUE_POINTS = [
+  {
+    title: "Google presence",
+    body: "Profiles, listings, and the pages people see when they search for a local service.",
+  },
+  {
+    title: "Lead follow-up",
+    body: "A clear next step when someone calls, fills in a form, or sends a message.",
+  },
+  {
+    title: "Ads you can trace",
+    body: "When you choose to run ads, calls and form fills are tied back to the channel.",
+  },
 ] as const;
 
 export type Service = {
@@ -57,33 +68,33 @@ export const SERVICES: Service[] = [
     name: "Priority Spotlight Placement",
     short: "Spotlight Ads",
     icon: Megaphone,
-    summary: "Featured Spotlight with Guaranteed Interactions — we purchase targeted Google ad space that sends local searchers straight to your business inside a bright red spotlight box right at the top of search results, driving immediate views and calls.",
-    headline: "Guaranteed visibility at the top of your category",
-    intro: "We buy premium Google ad placements that put your business in a spotlight box at the very top of local search results, driving immediate views and calls.",
+    summary: "Priority Spotlight buys Google ad space that shows your business in a spotlight box in local search results, where people can call, click, email, or request directions.",
+    headline: "A spotlight placement in local search for your category",
+    intro: "We buy Google ad placements that put your business in a spotlight box in local search results, where people can call, click, or ask for directions.",
     features: [
-      "Targeted Google ad placement in your service category",
-      "Bright red spotlight box at top of search results",
-      "Guaranteed minimum monthly views and interactions",
-      "Direct tracking of calls, clicks, emails, and direction requests"
+      "Google ad placement for your service category",
+      "Spotlight box shown with local search results",
+      "Calls, website clicks, emails, and direction requests from that placement",
+      "Tracking for those interactions"
     ],
     outcomes: [
       {
-        title: "Consistent monthly lead flow",
-        body: "At least 37 listing views and 37 direct interactions every month, including calls, website clicks, emails, and direction requests."
+        title: "Interactions you can review",
+        body: "Calls, website clicks, emails, and direction requests from the placement can be tracked. How many you see depends on your market."
       },
       {
-        title: "No waiting for organic results",
-        body: "Immediate visibility without waiting months for SEO to take effect — ideal for urgent lead generation needs."
+        title: "Separate from organic rankings",
+        body: "This is paid placement in search results. It is separate from organic map rankings."
       }
     ],
     faqs: [
       {
-        q: "How quickly do results start?",
-        a: "Spotlight placements go live within 24-48 hours of campaign launch."
+        q: "How soon can a spotlight start?",
+        a: "We launch it once the campaign details are confirmed, and we agree the start with you before anything goes live."
       },
       {
         q: "Is this in addition to SEO services?",
-        a: "Yes. Spotlight ads provide immediate leads while your organic presence builds over time."
+        a: "It can run alongside organic work. The spotlight is paid placement. Organic visibility is a separate effort."
       },
       {
         q: "Can I target specific neighborhoods?",
@@ -96,9 +107,9 @@ export const SERVICES: Service[] = [
     name: "Local & Organic SEO",
     short: "Map Pack SEO",
     icon: MapTrifold,
-    summary: "Long-Term Top Google Map Pack Rankings — ranking your business in the top three Google map spots when local customers search in your city.",
-    headline: "Dominate local map rankings for steady organic leads",
-    intro: "We optimize your Google Business Profile, website, and citations to secure and maintain top-three positions in Google Maps for your primary service keywords.",
+    summary: "Local and organic SEO for your Google Business Profile, website, and citations, aimed at the map and local searches people use in your city.",
+    headline: "Local map work for searches in your city",
+    intro: "We optimize your Google Business Profile, website, and citations for the service keywords people use in your city.",
     features: [
       "Google Business Profile optimization and maintenance",
       "Local citation building and cleanup across platforms",
@@ -107,8 +118,8 @@ export const SERVICES: Service[] = [
     ],
     outcomes: [
       {
-        title: "Steady organic lead flow",
-        body: "Top-three map pack rankings generate consistent phone calls and website visits from local searchers."
+        title: "Map visibility you can work on",
+        body: "Profile, website, and citation work aimed at local map results. Where you rank depends on the market and on Google."
       },
       {
         title: "Long-term visibility investment",
@@ -118,11 +129,11 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "How long until I see results?",
-        a: "Initial improvements in 4-6 weeks; stable top-three rankings typically achieved in 3-4 months."
+        a: "There is no fixed schedule for rankings. We share the work underway and what is changing on the profile and pages."
       },
       {
         q: "Do I need to keep paying monthly?",
-        a: "Yes. Ongoing optimization is required to maintain rankings against competitors and algorithm updates."
+        a: "Yes. The profile and pages need ongoing work as competitors and Google change."
       },
       {
         q: "What if I already have a Google Business Profile?",
@@ -174,7 +185,7 @@ export const SERVICES: Service[] = [
     name: "Reputation & Review Management",
     short: "Review Management",
     icon: Star,
-    summary: "5-Star Review Growth & Monitoring — structured post-job customer review collection for Google and HomeStars and active review monitoring.",
+    summary: "Review collection and monitoring — post-job review requests for Google and HomeStars, plus watching new reviews so you can respond.",
     headline: "Systematic review generation and reputation protection",
     intro: "We automate happy customer review requests after jobs and monitor for new reviews across platforms, enabling rapid response to both positive and negative feedback.",
     features: [
@@ -185,8 +196,8 @@ export const SERVICES: Service[] = [
     ],
     outcomes: [
       {
-        title: "Higher average rating",
-        body: "Systematic review requests increase your review volume and average star rating over time."
+        title: "Reviews after the job",
+        body: "A polite request after the job makes it easier for happy customers to leave a review on Google or HomeStars."
       },
       {
         title: "Rapid issue resolution",
@@ -224,12 +235,12 @@ export const SERVICES: Service[] = [
     ],
     outcomes: [
       {
-        title: "Lower bounce rates",
-        body: "Fast-loading, easy-to-use mobile sites keep visitors engaged long enough to take action."
+        title: "Easier on a phone",
+        body: "Pages built to load and read clearly on a phone, with a call or quote step that is easy to find."
       },
       {
-        title: "Higher mobile conversion rates",
-        body: "When your mobile site works well, visitors are more likely to call, click, or request a quote."
+        title: "A clear next step",
+        body: "Visitors can call, click, or request a quote without hunting for a button."
       }
     ],
     faqs: [
@@ -239,7 +250,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "How long does a website take to build?",
-        a: "Typically 3-4 weeks from kickoff to launch, depending on complexity and feedback cycles."
+        a: "It depends on the pages and how quickly we review drafts together. We agree timing before kickoff."
       },
       {
         q: "Can I update the website myself later?",
@@ -252,11 +263,11 @@ export const SERVICES: Service[] = [
     name: "Listings Management",
     short: "Synced Listings",
     icon: Buildings,
-    summary: "Synced Across Maps, AI Search & Smart Speakers — locking your business details across forty plus Canadian listings, AI platforms like ChatGPT, and smart speakers like Alexa and Siri.",
+    summary: "Synced across maps, AI search, and smart speakers — your business details kept consistent on Canadian listings, AI platforms such as ChatGPT, and smart speakers such as Alexa and Siri.",
     headline: "Your business information, everywhere it matters",
     intro: "We manage your business listings across major platforms, data aggregators, and emerging channels to ensure consistency and accuracy wherever customers might search for you.",
     features: [
-      "Management of 40+ Canadian business listings",
+      "Management of Canadian business listings",
       "Sync with AI platforms like ChatGPT and Perplexity",
       "Optimization for voice search on Alexa, Siri, and Google Assistant",
       "Monthly audit and correction of inconsistencies"
@@ -278,7 +289,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "What if I move or change my phone number?",
-        a: "We update all listings within 48 hours of receiving your change notice."
+        a: "We update listings after you send a change notice. Each directory moves at its own pace, so we agree timing with you rather than quoting a fixed window."
       },
       {
         q: "Do you handle duplicate listings?",
@@ -302,18 +313,18 @@ export const SERVICES: Service[] = [
     ],
     outcomes: [
       {
-        title: "Faster lead-to-customer conversion",
-        body: "Automated follow-up ensures leads are contacted quickly while their interest is still fresh."
+        title: "Follow-up for new inquiries",
+        body: "Automated follow-up sends a first message while the inquiry is still fresh."
       },
       {
-        title: "Increased repeat business rate",
-        body: "Regular, valuable communication keeps past clients engaged and more likely to hire you again."
+        title: "A note back to past clients",
+        body: "Regular, useful messages keep past clients in touch and make it easier to ask for the next job or a referral."
       }
     ],
     faqs: [
       {
         q: "How soon do leads get contacted?",
-        a: "New leads receive their first message within minutes of submission during business hours."
+        a: "New leads are set to receive a first message during business hours."
       },
       {
         q: "Can I customize the messages?",
@@ -380,12 +391,12 @@ export const SERVICES: Service[] = [
     ],
     outcomes: [
       {
-        title: "Never miss a call",
-        body: "Your business never goes to voicemail during operating hours — every call is answered immediately."
+        title: "Answering when the office cannot",
+        body: "Calls can be answered outside staffed hours, including evenings and weekends, and handed to a person when the question needs one."
       },
       {
-        title: "Predictable outbound lead flow",
-        body: "Regular automated calling campaigns generate a steady stream of new conversation opportunities."
+        title: "Outbound calls",
+        body: "Automated outbound campaigns can open conversations with people who may need the service."
       }
     ],
     faqs: [
@@ -409,26 +420,26 @@ export const STEPS = [
   {
     n: "01",
     title: "Audit and strategy",
-    time: "48-hour turnaround",
-    body: "A deep local visibility audit covering listings, Google Business Profile, reviews, competitors, and keyword gaps.",
+    time: "A short call",
+    body: "Our founder walks you through your Google presence: listings, profile, reviews, competitors, and the gaps we can see.",
   },
   {
     n: "02",
     title: "Build and launch",
-    time: "Weeks, not quarters",
-    body: "Landing pages live in two weeks. Google Business Profile optimized in five days. Ad campaigns running in 72 hours.",
+    time: "Scoped with you",
+    body: "Landing pages, Google Business Profile work, and ad campaigns are set up for the plan you choose. We agree timing before we start.",
   },
   {
     n: "03",
     title: "Operate and optimize",
     time: "Monthly and quarterly",
-    body: "Monthly reporting, quarterly strategy reviews, and continuous schema, content, and profile updates keep you ahead.",
+    body: "Monthly reporting, quarterly strategy reviews, and ongoing schema, content, and profile updates.",
   },
   {
     n: "04",
     title: "Scale and expand",
     time: "When you are ready",
-    body: "New service areas, new verticals, and franchise rollouts, all on the same playbook with compounding results.",
+    body: "When you add a city or another service, we extend the same local setup.",
   },
 ] as const;
 
@@ -444,32 +455,6 @@ export type Industry = {
 
 export const INDUSTRIES: Industry[] = [
   {
-    slug: "restaurants",
-    name: "Restaurants and cafes",
-    icon: ForkKnife,
-    summary: "Win the near-me search at mealtime.",
-    headline: "Be the answer when someone searches for dinner nearby",
-    challenges: [
-      "Menus, hours, and photos are out of date across listings",
-      "Reviews decide the click before anyone visits your site",
-      "Competitors show up first in the Maps results",
-    ],
-    plays: [
-      {
-        title: "Profile that stays current",
-        body: "Menus, hours, holiday changes, and photos are kept accurate on Google and across listings.",
-      },
-      {
-        title: "Review request and response flow",
-        body: "Happy guests are asked at the right moment, and every review gets a timely reply.",
-      },
-      {
-        title: "Neighborhood and cuisine pages",
-        body: "Location pages for your area and category help you appear for the searches that bring guests in.",
-      },
-    ],
-  },
-  {
     slug: "home-services",
     name: "Home services",
     icon: Wrench,
@@ -483,7 +468,7 @@ export const INDUSTRIES: Industry[] = [
     plays: [
       {
         title: "Local Services Ads setup",
-        body: "Google Guaranteed campaigns are configured and managed so you appear at the top for urgent searches.",
+        body: "Local Services Ads can be set up and managed for urgent searches in your service area. Whether an ad shows is up to the ad platform.",
       },
       {
         title: "Service-area coverage",
@@ -523,10 +508,10 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "legal-professional",
-    name: "Legal and professional",
+    name: "Law firms and immigration",
     icon: Scales,
-    summary: "Be visible for high-intent local searches.",
-    headline: "Be visible when someone needs a local professional today",
+    summary: "Law firms and immigration consultants who depend on local leads.",
+    headline: "Be visible when someone nearby needs a lawyer or an immigration consultant",
     challenges: [
       "High-intent searches are competitive and local",
       "Practice areas and locations need separate, clear pages",
@@ -570,32 +555,6 @@ export const INDUSTRIES: Industry[] = [
       {
         title: "Geo-targeted ads",
         body: "Campaigns target the neighborhoods within reach of your shop.",
-      },
-    ],
-  },
-  {
-    slug: "franchises",
-    name: "Franchises and multi-location",
-    icon: Buildings,
-    summary: "One playbook across every location.",
-    headline: "Roll out one local playbook across every location",
-    challenges: [
-      "Hundreds of profiles drift out of sync",
-      "Local pages are inconsistent or missing",
-      "Reporting is hard to roll up by location and region",
-    ],
-    plays: [
-      {
-        title: "Central control, local detail",
-        body: "Profiles, landing pages, and schema are managed from one source of truth with location-level detail.",
-      },
-      {
-        title: "Franchise rollouts",
-        body: "New locations launch on the same playbook, so the tenth location is as strong as the first.",
-      },
-      {
-        title: "Rolled-up reporting",
-        body: "Results are reported by location, region, and brand.",
       },
     ],
   },
@@ -657,7 +616,7 @@ export const PLANS: Plan[] = [
   {
     id: "network",
     name: "Multi-Location",
-    blurb: "For agencies, franchises, and multi-location brands.",
+    blurb: "For a local service business with more than one location.",
     monthly: null,
     cta: "Talk to sales",
     highlights: [],
@@ -717,15 +676,15 @@ export const HOME_FAQS = [
   },
   {
     q: "Who do you work with?",
-    a: "Agencies, franchises, multi-location brands, and ambitious single-location owners.",
+    a: "Lead-driven local service businesses in Canada, such as home services, roofers, law firms, and immigration consultants.",
   },
   {
     q: "How quickly can we get started?",
-    a: "The audit takes 48 hours. Google Business Profile is optimized in about five days, ad campaigns run within 72 hours, and landing pages go live in about two weeks.",
+    a: "The free audit is a short call with our founder, who walks you through your results. We agree timing for profile work, ads, and landing pages before they start.",
   },
   {
     q: "What does reporting look like?",
-    a: "Monthly reporting and a quarterly strategy review, with results broken out by channel and, for multi-location clients, by location.",
+    a: "Monthly reporting and a quarterly strategy review, with results broken out by channel, and by location when you have more than one.",
   },
   {
     q: "Do you use AI?",
@@ -744,10 +703,10 @@ export const PRICING_FAQS = [
   },
   {
     q: "Is pricing per location?",
-    a: "Plans are priced for a single location. Agencies, franchises, and multi-location brands should choose the Multi-Location plan for custom pricing.",
+    a: "Plans are priced for a single location. A business with more than one location can ask about the Multi-Location plan.",
   },
   {
     q: "How fast can we start?",
-    a: "The audit takes 48 hours. Google Business Profile is optimized in about five days, ad campaigns run within 72 hours, and landing pages go live in about two weeks.",
+    a: "The free audit is a short call with our founder, who walks you through your results. We agree timing for profile work, ads, and landing pages before they start.",
   },
 ];

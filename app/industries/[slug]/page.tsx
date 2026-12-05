@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { WarningCircle } from "@phosphor-icons/react/ssr";
-import { INDUSTRIES, SITE } from "@/lib/site";
+import { AUDIT_NOTE, INDUSTRIES, SITE } from "@/lib/site";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
@@ -47,6 +47,7 @@ export default async function IndustryPage(props: PageProps<"/industries/[slug]"
         ]}
       >
         <Button href="/contact" arrow>{SITE.cta}</Button>
+        <p className="w-full text-sm leading-snug text-muted">{AUDIT_NOTE}</p>
       </PageHeader>
 
       <section className="border-y border-line bg-surface">
