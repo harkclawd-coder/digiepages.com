@@ -17,11 +17,15 @@ export const SITE = {
   name: "DigiePages",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://digiepages.com",
   tagline: "Hyper-local, local, regional & national marketing that gets you calls",
+  // Document title and meta description only. Visible marketing copy stays as written.
+  metaTitle: "DigiePages | Digital marketing agency in BC, Canada",
   description:
-    "DigiePages runs hyper-local marketing campaigns, local SEO, regional ad products, national paid campaigns, and phone systems that turn nearby searches into calls and booked jobs.",
+    "DigiePages is a digital marketing agency in British Columbia. Hyper-local, local, regional, and national marketing, plus paid ads.",
   email: "info@digiepages.com",
   altEmail: "hi@digiepages.com",
   phone: "(604) 283-3919",
+  phoneTel: "+16042833919",
+  phoneSchema: "+1-604-283-3919",
   cta: "Get a free audit",
 } as const;
 

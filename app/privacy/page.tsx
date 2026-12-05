@@ -6,6 +6,7 @@ export const metadata = pageMetadata({
   title: "Privacy",
   description: "Privacy information for DigiePages.",
   path: "/privacy",
+  robots: { index: false, follow: true },
 });
 
 export default function Page() {

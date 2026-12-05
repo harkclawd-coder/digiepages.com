@@ -8,6 +8,8 @@ import { Button } from "@/components/button";
 import { Reveal } from "@/components/reveal";
 import { CtaBand } from "@/components/cta-band";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return INDUSTRIES.map((i) => ({ slug: i.slug }));
 }

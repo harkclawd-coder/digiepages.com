@@ -6,6 +6,7 @@ export const metadata = pageMetadata({
   title: "Terms",
   description: "Terms information for DigiePages.",
   path: "/terms",
+  robots: { index: false, follow: true },
 });
 
 export default function Page() {

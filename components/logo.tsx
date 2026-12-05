@@ -1,16 +1,15 @@
 import Image from "next/image";
 
-export function Logo({ size = 48 }: { size?: number }) {
+export function Logo() {
   return (
-    <span className="inline-flex items-center bg-[#DAF0E7] p-2 ring-2 ring-[#1B5E3F]/25 shadow-[0_0_20px_rgba(27,94,63,0.35)]">
+    <span className="logo-oval">
       <Image
         src="/digiepages-logo.svg"
         alt="DigiePages"
-        width={112}
-        height={80}
+        width={40}
+        height={40}
         priority
-        className="w-auto"
-        style={{ height: size }}
+        className="logo-oval-art"
       />
     </span>
   );

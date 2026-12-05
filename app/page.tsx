@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Phone } from "@phosphor-icons/react/ssr";
 import { HOME_FAQS, INDUSTRIES, SERVICES, SITE, STATS, STEPS } from "@/lib/site";
@@ -9,6 +10,27 @@ import { MapPack } from "@/components/map-pack";
 import { VisibilityCheck } from "@/components/visibility-check";
 import { Faq } from "@/components/faq";
 import { BackgroundPreview } from "@/components/background-preview";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  description: SITE.description,
+  robots: { index: true, follow: true },
+  openGraph: {
+    title: SITE.metaTitle,
+    description: SITE.description,
+    url: "/",
+    siteName: SITE.name,
+    type: "website",
+    locale: "en_CA",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.metaTitle,
+    description: SITE.description,
+    images: ["/opengraph-image"],
+  },
+};
 
 export default function Home() {
   return (
@@ -33,7 +55,7 @@ export default function Home() {
           <div className="mt-9 flex flex-wrap gap-3">
             <div className="flex items-center gap-2">
               <Phone size={18} className="text-accent-text" />
-              <a href={`tel:${SITE.phone}`} className="text-lg font-medium underline underline-offset-4 text-ink">
+              <a href={`tel:${SITE.phoneTel}`} className="text-lg font-medium underline underline-offset-4 text-ink">
                 {SITE.phone}
               </a>
             </div>

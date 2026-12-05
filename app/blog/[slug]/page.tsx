@@ -6,6 +6,8 @@ import { JsonLd } from "@/components/json-ld";
 import { CtaBand } from "@/components/cta-band";
 import { PageHeader } from "@/components/page-header";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
 }
