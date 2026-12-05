@@ -6,18 +6,20 @@ export function pageMetadata(opts: {
   description: string;
   path: string;
   type?: "website" | "article";
+  robots?: Metadata["robots"];
 }): Metadata {
   return {
     title: opts.title,
     description: opts.description,
     alternates: { canonical: opts.path },
+    robots: opts.robots ?? { index: true, follow: true },
     openGraph: {
       title: opts.title,
       description: opts.description,
       url: opts.path,
       siteName: SITE.name,
       type: opts.type ?? "website",
-      locale: "en_US",
+      locale: "en_CA",
       images: ["/opengraph-image"],
     },
     twitter: {
@@ -33,12 +35,17 @@ export const abs = (path: string) => new URL(path, SITE.url).toString();
 
 export const organizationLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "LocalBusiness"],
   name: SITE.name,
   url: SITE.url,
   email: SITE.email,
+  telephone: SITE.phoneSchema,
   description: SITE.description,
   logo: abs("/icon.svg"),
+  areaServed: [
+    { "@type": "Country", name: "Canada" },
+    { "@type": "AdministrativeArea", name: "British Columbia" },
+  ],
 };
 
 export const websiteLd = {

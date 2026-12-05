@@ -6,6 +6,7 @@ import { POSTS } from "@/lib/posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
+  // Privacy and terms are noindex placeholders, so they stay out of the sitemap.
   const top = ["", "/services", "/industries", "/how-it-works", "/about", "/contact", "/blog"];
   return [
     ...top.map((p) => ({

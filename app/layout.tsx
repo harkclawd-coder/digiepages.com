@@ -9,33 +9,33 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://digiepages.com"),
   title: {
-    default: `${SITE.name}: ${SITE.tagline}`,
+    default: SITE.metaTitle,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
   applicationName: SITE.name,
-  alternates: { canonical: "/" },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: `${SITE.name}: ${SITE.tagline}`,
-    description: SITE.description,
-    url: "/",
-    locale: "en_US",
+    locale: "en_CA",
     images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name}: ${SITE.tagline}`,
-    description: SITE.description,
     images: ["/opengraph-image"],
   },
-  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="antialiased">
+    <html lang="en-CA" className="antialiased">
       <body className="grain flex min-h-dvh flex-col">
         <JsonLd data={[organizationLd, websiteLd]} />
         <a

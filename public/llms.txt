@@ -1,19 +1,40 @@
 # DigiePages
 
-> DigiePages provides hyper-local digital marketing for local businesses: hyper-local directories, Google Business Profile optimization, local ad products, and lead attribution.
+> DigiePages is a digital marketing agency in British Columbia. Hyper-local, local, regional, and national marketing, plus paid ads.
+
+## Pages
+- [Home](https://digiepages.com/)
+- [Services](https://digiepages.com/services)
+- [Industries](https://digiepages.com/industries)
+- [How it works](https://digiepages.com/how-it-works)
+- [About](https://digiepages.com/about)
+- [Contact](https://digiepages.com/contact)
+- [Blog](https://digiepages.com/blog)
 
 ## Services
-- [Hyper-Local Directories](https://digiepages.com/services/local-directories): town, area, and category directory sites with schema markup.
-- [Google Business Profile Engine](https://digiepages.com/services/google-business-profile): setup, posts, reviews, and insights.
-- [Digital Ad Products](https://digiepages.com/services/local-ads): Local Services Ads, Maps and Search, and Meta geo-targeted campaigns.
-- [Lead Attribution](https://digiepages.com/services/lead-attribution): call tracking and channel reporting.
+- [Priority Spotlight Placement](https://digiepages.com/services/priority-spotlight)
+- [Local & Organic SEO](https://digiepages.com/services/local-seo)
+- [Social Media Account Management](https://digiepages.com/services/social-media)
+- [Reputation & Review Management](https://digiepages.com/services/reputation-management)
+- [Modern, Mobile-Friendly Websites](https://digiepages.com/services/mobile-websites)
+- [Listings Management](https://digiepages.com/services/listings-management)
+- [Text & Email Marketing Platforms](https://digiepages.com/services/text-email-marketing)
+- [Agentic AI Integration](https://digiepages.com/services/agentic-ai)
+- [AI Voice Agents & Calling Systems](https://digiepages.com/services/ai-voice)
 
-## Key pages
-- [Pricing](https://digiepages.com/pricing)
-- [How it works](https://digiepages.com/how-it-works)
-- [Industries](https://digiepages.com/industries)
-- [Blog](https://digiepages.com/blog)
-- [Contact](https://digiepages.com/contact)
+## Industries
+- [Restaurants and cafes](https://digiepages.com/industries/restaurants)
+- [Home services](https://digiepages.com/industries/home-services)
+- [Dental and medical](https://digiepages.com/industries/dental-medical)
+- [Legal and professional](https://digiepages.com/industries/legal-professional)
+- [Automotive](https://digiepages.com/industries/automotive)
+- [Franchises and multi-location](https://digiepages.com/industries/franchises)
+
+## Blog
+- [A Google Business Profile checklist for local businesses](https://digiepages.com/blog/google-business-profile-checklist)
+- [What local landing pages are and why they work](https://digiepages.com/blog/local-landing-pages-explained)
+- [How to measure local marketing ROI with call tracking](https://digiepages.com/blog/measuring-local-marketing-roi)
 
 ## Contact
 info@digiepages.com
+(604) 283-3919
