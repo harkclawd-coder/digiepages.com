@@ -37,6 +37,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-CA" className="antialiased">
       <body className="grain flex min-h-dvh flex-col">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'document.documentElement.dataset.bg||(document.documentElement.dataset.bg="beams")',
+          }}
+        />
         <JsonLd data={[organizationLd, websiteLd]} />
         <a
           href="#main"

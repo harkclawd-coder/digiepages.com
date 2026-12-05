@@ -44,11 +44,7 @@ export function Header() {
         <Link
           href="/"
           aria-label={`${SITE.name} home`}
-          className={`pointer-events-auto flex items-center rounded-full px-4 py-2.5 ring-1 backdrop-blur-xl transition-[background-color,box-shadow,ring-color] duration-500 ease-glide ${
-            scrolled
-              ? "bg-surface/85 ring-line shadow-card"
-              : "bg-surface/60 ring-transparent"
-          }`}
+          className="pointer-events-auto flex shrink-0 items-center"
         >
           <Logo />
         </Link>
