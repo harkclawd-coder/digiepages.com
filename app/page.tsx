@@ -13,8 +13,8 @@ import { BackgroundPreview } from "@/components/background-preview";
 export default function Home() {
   return (
     <>
-      {/* BACKGROUND PREVIEW - Uncomment the line below to preview background options */}
-      {/* <BackgroundPreview /> */}
+      {/* BACKGROUND PREVIEW - Enable to compare all three background options */}
+      <BackgroundPreview />
       <JsonLd data={faqLd(HOME_FAQS)} />
 
       <section className="mx-auto grid max-w-7xl items-center gap-14 px-4 pb-20 pt-12 md:px-8 lg:min-h-[calc(100dvh-6rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:pb-28 lg:pt-10">
