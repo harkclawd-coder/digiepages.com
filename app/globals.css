@@ -1,22 +1,22 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap");
 
+/* Self-hosted OFL fonts. License files sit beside the woff2 files. No Google Fonts request. */
 @font-face {
   font-family: "Plus Jakarta Sans";
   font-style: normal;
-  font-weight: 300 400 500 600 700 800;
+  font-weight: 300 800;
   font-display: swap;
-  src: url("/fonts/plus-jakarta-sans/latin-variable.woff2") format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("/fonts/plus-jakarta-sans/latin-variable.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
   font-family: "Geist Mono";
   font-style: normal;
-  font-weight: 400 500 600 700;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/geist-mono/latin-variable.woff2") format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("/fonts/geist-mono/latin-variable.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
@@ -92,6 +92,8 @@ body {
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   font-feature-settings: "ss01", "cv01";
   text-rendering: optimizeLegibility;
+  /* Stacking context so a z-index:-1 preview paints above this fill and under the page. */
+  isolation: isolate;
 }
 
 :focus-visible {
@@ -156,6 +158,23 @@ body {
   display: none;
 }
 
+/* Near-round badge. No glow. */
+.logo-oval {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 7rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  background: #daf0e7;
+}
+.logo-oval-art {
+  height: 4.25rem;
+  width: 4.25rem;
+  max-width: none;
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -165,98 +184,216 @@ body {
   }
 }
 
-/* ===== BACKGROUND PREVIEW VARIANTS (Preview Only - Not Deployed Yet) ===== */
-/* All backgrounds: fixed behind content (-z-10), pointer-events-none, scroll-reactive */
-
-/* Option A: Local Radar & Map Pins - Light alabaster base with emerald radar circles */
-.bg-radar-map {
-  background-color: #fcfaf7;
-}
-.bg-radar-map::before {
-  content: "";
+/* Homepage background preview. Default is data-bg=radar (option A). The layer is fixed,
+   pointer-events none, and z-index -1 inside body's isolate context, so it sits
+   above the page fill and under the content. --scroll-y is a unitless pixel count. */
+.bg-preview {
   position: fixed;
   inset: 0;
-  z-index: -10;
+  z-index: -1;
   pointer-events: none;
-  background-image:
-    radial-gradient(circle at 20% 30%, rgba(27, 94, 63, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 80% 70%, rgba(27, 94, 63, 0.10) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, rgba(27, 94, 63, 0.08) 0%, transparent 60%);
-  background-size: 300px 300px, 400px 400px, 500px 500px;
-  transform: translate(calc(var(--scroll-y) * -0.15), calc(var(--scroll-y) * 0.2)) scale(1 + calc(var(--scroll-y) * 0.0004));
-  transition: transform 0.1s linear;
+  overflow: hidden;
 }
-.bg-radar-map::after {
-  content: "";
-  position: fixed;
+.bg-preview-art {
+  position: absolute;
   inset: 0;
-  z-index: -10;
-  pointer-events: none;
-  background-image:
-    repeating-conic-gradient(rgba(27, 94, 63, 0.06) 0deg 3deg, transparent 3deg 6deg);
-  background-size: 100px 100px;
-  opacity: 0.5;
-  transform: rotate(calc(var(--scroll-y) * 0.02deg)) scale(1 + calc(var(--scroll-y) * 0.0003));
-  transition: transform 0.1s linear;
+}
+html[data-bg] .bg-preview-art {
+  transform: translate3d(
+      calc(var(--scroll-y, 0) * -0.035px),
+      calc(var(--scroll-y, 0) * 0.025px),
+      0
+    )
+    scale(calc(1 + var(--scroll-y, 0) * 0.00004));
+}
+html[data-bg] main:has(.bg-preview) [class~="bg-white/60"] {
+  background-color: rgb(255 255 255 / 0.55);
 }
 
-/* Option B: Interactive City Street & Map Grid - Stylized light-mode vector city map */
-.bg-city-grid {
-  background-color: #f0fdf4;
+/* A: warm paper, radar rings, map pins */
+html[data-bg="radar"] .bg-preview {
+  background-color: #f4efe4;
 }
-.bg-city-grid::before {
+html[data-bg="radar"] .bg-preview-art {
+  background:
+    radial-gradient(circle at 22% 42%, transparent 0 70px, rgba(15, 107, 69, 0.72) 72px 75px, transparent 77px),
+    radial-gradient(circle at 22% 42%, transparent 0 150px, rgba(15, 107, 69, 0.55) 152px 155px, transparent 158px),
+    radial-gradient(circle at 22% 42%, transparent 0 240px, rgba(15, 107, 69, 0.4) 242px 245px, transparent 248px),
+    radial-gradient(circle at 22% 42%, transparent 0 340px, rgba(15, 107, 69, 0.28) 342px 345px, transparent 348px),
+    repeating-conic-gradient(from -8deg at 22% 42%, rgba(15, 107, 69, 0.09) 0deg 7deg, transparent 7deg 22deg);
+}
+html[data-bg="radar"] .bg-preview::after {
   content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -10;
-  pointer-events: none;
+  position: absolute;
+  left: 22%;
+  top: 42%;
+  width: 520px;
+  height: 520px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 292deg, rgba(15, 107, 69, 0.28) 360deg);
+  animation: bg-radar-sweep 16s linear infinite;
+}
+@keyframes bg-radar-sweep {
+  to { transform: rotate(360deg); }
+}
+.bg-pin,
+.bg-block,
+.bg-metric {
+  display: none;
+}
+html[data-bg="radar"] .bg-pin {
+  display: block;
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50% 50% 50% 0;
+  background: #0f6b45;
+  box-shadow: 0 0 0 4px #fff;
+  translate: -50% -50%;
+  transform: rotate(-45deg);
+}
+.bg-pin-1 { left: 22%; top: 42%; }
+.bg-pin-2 { left: 64%; top: 22%; width: 18px; height: 18px; }
+.bg-pin-3 { left: 74%; top: 58%; width: 16px; height: 16px; }
+html[data-bg="radar"] .bg-pin-4 { left: 48%; top: 70%; background: #b42318; }
+
+/* B: mint city grid and a main road */
+html[data-bg="city"] .bg-preview {
+  background-color: #dff6ea;
+}
+html[data-bg="city"] .bg-preview-art {
   background-image:
-    linear-gradient(#d1fae5 1px, transparent 1px),
-    linear-gradient(90deg, #d1fae5 1px, transparent 1px),
-    radial-gradient(circle at 30% 20%, rgba(27, 94, 63, 0.12) 0%, transparent 40%),
-    radial-gradient(circle at 70% 70%, rgba(239, 68, 68, 0.08) 0%, transparent 40%);
-  background-size: 40px 40px, 40px 40px;
-  opacity: 0.5;
-  transform: translate(calc(var(--scroll-y) * -0.2), calc(var(--scroll-y) * -0.15)) scale(1 + calc(var(--scroll-y) * 0.0003));
-  transition: transform 0.1s linear;
+    linear-gradient(#0b3d28 3px, transparent 3px),
+    linear-gradient(90deg, #0b3d28 3px, transparent 3px),
+    linear-gradient(rgba(11, 61, 40, 0.45) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(11, 61, 40, 0.45) 1.5px, transparent 1.5px);
+  background-size: 180px 180px, 180px 180px, 36px 36px, 36px 36px;
+}
+html[data-bg="city"] .bg-preview-art::after {
+  content: "";
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  top: 86%;
+  height: 16px;
+  background: rgba(180, 35, 24, 0.72);
+  transform: rotate(-6deg);
+}
+html[data-bg="city"] .bg-block {
+  display: block;
+  position: absolute;
+  border-radius: 12px;
+  background: rgba(15, 107, 69, 0.22);
+}
+.bg-block-1 { left: 8%; top: 18%; width: 120px; height: 72px; }
+.bg-block-2 { left: 58%; top: 24%; width: 150px; height: 84px; }
+.bg-block-3 { left: 30%; top: 62%; width: 110px; height: 64px; }
+
+/* C: spotlight beams and metric cards */
+html[data-bg="beams"] .bg-preview {
+  background-color: #f6f7f4;
+}
+html[data-bg="beams"] .bg-preview-art {
+  inset: -20%;
+  background:
+    radial-gradient(ellipse 46% 38% at 16% 22%, rgba(16, 185, 129, 0.95), transparent 70%),
+    radial-gradient(ellipse 40% 34% at 84% 16%, rgba(251, 191, 36, 0.92), transparent 68%),
+    radial-gradient(ellipse 50% 42% at 72% 82%, rgba(56, 189, 248, 0.8), transparent 70%),
+    radial-gradient(ellipse 28% 24% at 40% 58%, rgba(15, 107, 69, 0.45), transparent 72%);
+  filter: blur(42px);
+}
+html[data-bg="beams"] .bg-metric {
+  display: flex;
+  position: absolute;
+  width: 168px;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(15, 107, 69, 0.28);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 18px 40px rgba(13, 21, 18, 0.12);
+}
+.bg-metric-1 { top: 16%; right: 3%; }
+.bg-metric-2 { bottom: 5%; left: 3%; }
+.bg-metric-3 { bottom: 6%; right: 3%; }
+.bg-metric-label {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0b5636;
+}
+.bg-metric-bar {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0f6b45, #fbbf24);
+}
+.bg-metric-2 .bg-metric-bar { width: 78%; }
+.bg-metric-3 .bg-metric-bar { width: 56%; background: linear-gradient(90deg, #0284c7, #0f6b45); }
+
+@media (prefers-color-scheme: dark) {
+  html[data-bg] main:has(.bg-preview) [class~="bg-white/60"] {
+    background-color: rgb(255 255 255 / 0.6);
+  }
+  html[data-bg="radar"] .bg-preview { background-color: #101613; }
+  html[data-bg="radar"] .bg-preview-art {
+    background:
+      radial-gradient(circle at 22% 42%, transparent 0 70px, rgba(94, 230, 171, 0.7) 72px 75px, transparent 77px),
+      radial-gradient(circle at 22% 42%, transparent 0 150px, rgba(94, 230, 171, 0.5) 152px 155px, transparent 158px),
+      radial-gradient(circle at 22% 42%, transparent 0 240px, rgba(94, 230, 171, 0.35) 242px 245px, transparent 248px),
+      repeating-conic-gradient(from -8deg at 22% 42%, rgba(94, 230, 171, 0.08) 0deg 7deg, transparent 7deg 22deg);
+  }
+  html[data-bg="radar"] .bg-preview::after {
+    background: conic-gradient(from 0deg, transparent 0 292deg, rgba(94, 230, 171, 0.28) 360deg);
+  }
+  html[data-bg="radar"] .bg-pin {
+    background: #5ee6ab;
+    box-shadow: 0 0 0 4px #101613;
+  }
+  html[data-bg="radar"] .bg-pin-4 { background: #f0a8a0; }
+  html[data-bg="city"] .bg-preview { background-color: #0c1612; }
+  html[data-bg="city"] .bg-preview-art {
+    background-image:
+      linear-gradient(rgba(94, 230, 171, 0.85) 3px, transparent 3px),
+      linear-gradient(90deg, rgba(94, 230, 171, 0.85) 3px, transparent 3px),
+      linear-gradient(rgba(94, 230, 171, 0.28) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(94, 230, 171, 0.28) 1.5px, transparent 1.5px);
+  }
+  html[data-bg="city"] .bg-block { background: rgba(94, 230, 171, 0.14); }
+  html[data-bg="beams"] .bg-preview { background-color: #0c1012; }
+  html[data-bg="beams"] .bg-metric {
+    background: rgba(16, 23, 19, 0.88);
+    border-color: rgba(94, 230, 171, 0.35);
+  }
+  .bg-metric-label { color: #9fe8c8; }
 }
 
-/* Option C: Spotlight Beams & Floating Metric Cards - Clean white base with blurred light beams */
-.bg-spotlight-beams {
-  background-color: #ffffff;
-}
-.bg-spotlight-beams::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -10;
-  pointer-events: none;
-  background-image:
-    radial-gradient(ellipse 150% 100% at 30% 20%, rgba(16, 185, 129, 0.20) 0%, transparent 50%),
-    radial-gradient(ellipse 120% 80% at 70% 80%, rgba(239, 68, 68, 0.12) 0%, transparent 40%),
-    radial-gradient(circle at 50% 10%, rgba(59, 130, 246, 0.04) 0%, transparent 50%);
-}
-.bg-spotlight-beams::after {
-  content: "";
-  position: fixed;
-  top: -60vh;
-  left: -60vw;
-  width: 220vw;
-  height: 220vh;
-  z-index: -10;
-  pointer-events: none;
-  background-image:
-    radial-gradient(circle at 30% 15%, rgba(219, 240, 231, 0.50) 0%, transparent 40%),
-    radial-gradient(circle at 70% 75%, rgba(234, 245, 250, 0.50) 0%, transparent 40%),
-    radial-gradient(circle at 50% 5%, rgba(254, 243, 199, 0.50) 0%, transparent 45%);
-  filter: blur(3xl);
-  transform: translateX(calc(var(--scroll-y) * -0.12)) translateY(calc(var(--scroll-y) * 0.08)) scale(1 + calc(var(--scroll-y) * 0.0002));
-  transition: transform 0.1s linear;
+@media (prefers-reduced-motion: reduce) {
+  html[data-bg] .bg-preview-art,
+  html[data-bg="radar"] .bg-preview::after,
+  html[data-bg="city"] .bg-preview-art::after {
+    animation: none;
+    transform: none;
+  }
 }
 
 /* Preview banner styles */
 .preview-banner {
-  @apply fixed top-4 right-4 z-50 flex flex-col gap-2 px-4 py-2 bg-white/90 backdrop-blur-md rounded-full border border-line shadow-lg text-xs font-medium text-ink;
+  @apply fixed top-24 right-4 z-50 flex flex-col gap-2 px-4 py-2 bg-white/90 backdrop-blur-md rounded-3xl border border-line shadow-lg text-xs font-medium text-ink;
+}
+@media (max-width: 767px) {
+  .preview-banner {
+    top: auto;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    max-height: 42vh;
+    overflow: auto;
+  }
 }
 .preview-option {
   @apply flex items-center gap-2 cursor-pointer p-2 rounded-md hover:bg-accent-soft transition-colors duration-200;
@@ -268,8 +405,10 @@ body {
   width: 10px;
   height: 10px;
   border-radius: 50%;
+  border: 1px solid rgba(13, 21, 18, 0.28);
+  background: transparent;
 }
-.preview-dot.a { background: #f8fafc; }
-.preview-dot.b { background: #fcfaf7; }
-.preview-dot.c { background: #ffffff; }
+.preview-dot.a { background: #0f6b45; border-color: #0f6b45; }
+.preview-dot.b { background: #34d399; border-color: #0f6b45; }
+.preview-dot.c { background: #f59e0b; border-color: #b45309; }
 

@@ -22,7 +22,9 @@ export function Footer() {
                 </p>
                 <div className="mt-4 flex items-center gap-2">
                   <Phone size={16} className="text-accent-text" />
-                  <span className="font-semibold">{SITE.phone}</span>
+                  <a href={`tel:${SITE.phoneTel}`} className="font-semibold text-ink no-underline">
+                    {SITE.phone}
+                  </a>
                 </div>
                 <Link
                   href="/contact"

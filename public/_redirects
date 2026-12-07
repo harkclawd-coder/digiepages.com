@@ -1,0 +1,8 @@
+# Cloudflare Pages _redirects matches paths, not hostnames.
+# A www → apex line is ignored here (domain-level redirects are unsupported).
+# Do that in the Cloudflare dashboard: Bulk Redirect or a Redirect Rule.
+# See https://developers.cloudflare.com/pages/configuration/redirects/
+#
+# This export publishes extensionless URLs with no trailing slash
+# (next.config trailingSlash: false). Collapse slash variants to that form.
+/*/ /:splat 301

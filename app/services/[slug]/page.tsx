@@ -10,6 +10,8 @@ import { Faq } from "@/components/faq";
 import { Reveal } from "@/components/reveal";
 import { CtaBand } from "@/components/cta-band";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
 }
