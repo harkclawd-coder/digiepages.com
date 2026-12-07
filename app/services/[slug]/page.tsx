@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Check } from "@phosphor-icons/react/ssr";
-import { SERVICES, SITE } from "@/lib/site";
+import { AUDIT_NOTE, SERVICES, SITE } from "@/lib/site";
 import { abs, breadcrumbLd, faqLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
@@ -66,6 +66,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
       >
         <Button href="/contact" arrow>{SITE.cta}</Button>
         <Button href="/services" variant="ghost">All services</Button>
+        <p className="w-full text-sm leading-snug text-muted">{AUDIT_NOTE}</p>
       </PageHeader>
 
       <section className="border-y border-line bg-surface">

@@ -17,8 +17,8 @@ export default function HowItWorksPage() {
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "How it works", path: "/how-it-works" }])} />
       <PageHeader
-        title="From audit to compounding local results"
-        intro="Marketing discipline, startup speed, and a partner mindset."
+        title="From a short audit call to ongoing local marketing"
+        intro="A clear sequence, and a partner you can ask questions."
         crumbs={[{ name: "How it works", href: "/how-it-works" }]}
       />
       <section className="mx-auto max-w-7xl px-5 pb-24 md:px-8">
@@ -37,7 +37,7 @@ export default function HowItWorksPage() {
           ))}
         </ol>
       </section>
-      <CtaBand title="Step one takes 48 hours. Start your audit." />
+      <CtaBand title="Start with a free audit." />
     </>
   );
 }

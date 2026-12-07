@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Phone } from "@phosphor-icons/react";
 import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
-import { NAV, SITE } from "@/lib/site";
+import { AUDIT_NOTE, NAV, SITE } from "@/lib/site";
 import { Logo } from "./logo";
 
 function subscribe(callback: () => void) {
@@ -111,6 +111,9 @@ export function Header() {
           </button>
         </div>
       </div>
+      <p className="relative mx-auto hidden max-w-7xl px-4 pb-3 text-sm leading-snug text-muted sm:block md:px-8">
+        {AUDIT_NOTE}
+      </p>
 
       <div
         id="mobile-nav"
@@ -152,6 +155,13 @@ export function Header() {
           >
             {SITE.cta}
           </Link>
+          <p
+            className={`mt-3 max-w-[28ch] text-sm leading-snug text-muted transition-opacity duration-500 ease-glide ${
+              open ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            {AUDIT_NOTE}
+          </p>
         </nav>
       </div>
     </header>

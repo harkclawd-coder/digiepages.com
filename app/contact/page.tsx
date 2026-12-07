@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/site";
+import { AUDIT_NOTE, SITE } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/page-header";
 import { ContactForm } from "@/components/contact-form";
@@ -15,7 +15,7 @@ export default function ContactPage() {
     <>
       <PageHeader
         title="Tell us about your business"
-        intro="We reply with a local visibility audit plan within one business day."
+        intro={AUDIT_NOTE}
         crumbs={[{ name: "Contact", href: "/contact" }]}
       />
       <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-24 md:px-8 lg:grid-cols-2">
@@ -37,9 +37,9 @@ export default function ContactPage() {
           </p>
           <h2 className="mt-10 text-lg font-semibold">What happens next</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted">
-            <li>We review your business and competitors.</li>
-            <li>You get an audit of listings, profile, reviews, and gaps.</li>
-            <li>We recommend a plan, with no obligation.</li>
+            <li>Tell us about your business using the form.</li>
+            <li>Our founder walks you through your results on a short call.</li>
+            <li>You decide what to do next, with no obligation.</li>
           </ol>
         </aside>
       </section>

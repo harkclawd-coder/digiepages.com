@@ -20,7 +20,7 @@ export default function BlogPage() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])} />
       <PageHeader
         title="Local marketing, explained plainly"
-        intro="Guides for local business owners and agencies."
+        intro="Guides for owners of lead-driven local service businesses in Canada."
         crumbs={[{ name: "Blog", href: "/blog" }]}
       />
       <section className="mx-auto max-w-7xl px-5 pb-24 md:px-8">
