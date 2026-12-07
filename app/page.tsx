@@ -35,7 +35,6 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      {/* BACKGROUND PREVIEW - Enable to compare all three background options */}
       <BackgroundPreview />
       <JsonLd data={faqLd(HOME_FAQS)} />
 
