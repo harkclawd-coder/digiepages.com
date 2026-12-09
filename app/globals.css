@@ -289,3 +289,40 @@ main:has(.bg-preview) [class~="bg-white/60"] {
   }
 }
 
+/* The booking iframe is hidden until form_embed.js measures it. These
+   min-heights match the settled height at each width so the page does not
+   jump, and the slot stays in flow while the iframe is positioned off-screen.
+   Bands: stacked calendar, then calendar beside the time list. */
+.ghl-booking {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+.ghl-booking-slot,
+.ghl-booking-slot iframe {
+  width: 100%;
+  max-width: 100%;
+  min-height: 730px;
+}
+.ghl-booking-slot iframe {
+  display: block;
+}
+@container (min-width: 470px) {
+  .ghl-booking-slot,
+  .ghl-booking-slot iframe {
+    min-height: 763px;
+  }
+}
+@container (min-width: 728px) {
+  .ghl-booking-slot,
+  .ghl-booking-slot iframe {
+    min-height: 929px;
+  }
+}
+@container (min-width: 990px) {
+  .ghl-booking-slot,
+  .ghl-booking-slot iframe {
+    min-height: 785px;
+  }
+}
+

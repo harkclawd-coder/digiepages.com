@@ -2,11 +2,12 @@ import { SITE } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/button";
+import { MiniAuditBooking } from "@/components/mini-audit-booking";
 
 export const metadata = pageMetadata({
   title: "Request received",
   description:
-    "We received your free mini-audit request. We will review it and go through the results with you on a short call with our founder.",
+    "We received your free mini-audit request. Pick a time for the free 45-minute review call with our founder.",
   path: "/book-audit",
   robots: { index: false, follow: true },
 });
@@ -16,15 +17,18 @@ export default function BookAuditPage() {
     <>
       <PageHeader
         title="We received your request"
-        intro="We will review it and go through the results with you on a short call with our founder."
+        intro="Now pick a time for the free 45-minute review call with our founder."
         crumbs={[{ name: "Request received", href: "/book-audit" }]}
       />
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-24 md:px-8 lg:grid-cols-2">
+      <section className="mx-auto grid max-w-7xl gap-12 px-4 pb-24 md:px-8 lg:grid-cols-2">
+        <div className="min-w-0 lg:col-span-2">
+          <MiniAuditBooking />
+        </div>
         <div>
           <h2 className="text-lg font-semibold">What happens next</h2>
           <ol className="mt-4 list-decimal space-y-3 pl-5 text-base leading-relaxed text-muted md:text-[15px]">
-            <li>We review what you sent.</li>
-            <li>Our founder walks you through the results on a short call.</li>
+            <li>Pick a time for the review call.</li>
+            <li>Our founder walks you through the results.</li>
             <li>You decide what to do next, with no obligation.</li>
           </ol>
           <div className="mt-10">

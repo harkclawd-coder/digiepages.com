@@ -1,4 +1,4 @@
-import Script from "next/script";
+import { GhlEmbedScript } from "@/components/ghl-embed-script";
 
 const FORM_ID = "1d7EBcShbiooz2JTXXl0";
 const IFRAME_ID = `inline-${FORM_ID}`;
@@ -25,11 +25,7 @@ export function MiniAuditForm() {
         data-layout-iframe-id={IFRAME_ID}
         data-form-id={FORM_ID}
       />
-      <Script
-        id="ghl-form-embed"
-        src="https://link.msgsndr.com/js/form_embed.js"
-        strategy="afterInteractive"
-      />
+      <GhlEmbedScript />
     </div>
   );
 }
