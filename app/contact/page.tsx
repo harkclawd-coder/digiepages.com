@@ -18,9 +18,9 @@ export default function ContactPage() {
         intro={AUDIT_NOTE}
         crumbs={[{ name: "Contact", href: "/contact" }]}
       />
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-24 md:px-8 lg:grid-cols-2">
-        <div className="rounded-3xl border border-line bg-surface p-6 md:p-10">
-          <p className="mb-5 text-sm leading-relaxed text-muted">
+      <section className="mx-auto grid max-w-7xl gap-12 px-4 pb-24 md:px-8 lg:grid-cols-2">
+        <div className="min-w-0 overflow-x-clip rounded-3xl border border-line bg-surface p-4 sm:p-6 md:p-10">
+          <p className="mb-5 text-base leading-relaxed text-muted md:text-sm">
             Call{" "}
             <a className="font-medium text-ink underline underline-offset-4" href={`tel:${SITE.phoneTel}`}>
               {SITE.phone}
@@ -39,13 +39,13 @@ export default function ContactPage() {
           </p>
           <h2 className="mt-10 text-lg font-semibold">Prefer email?</h2>
           <p className="mt-3">
-            <a className="text-accent-text underline underline-offset-4" href={`mailto:${SITE.email}`}>
+            <a className="inline-flex min-h-11 items-center break-all text-accent-text underline underline-offset-4" href={`mailto:${SITE.email}`}>
               {SITE.email}
             </a>
           </p>
           <h2 className="mt-10 text-lg font-semibold">Prefer the phone?</h2>
           <p className="mt-3">
-            <a className="text-accent-text underline underline-offset-4" href={`tel:${SITE.phoneTel}`}>
+            <a className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-4" href={`tel:${SITE.phoneTel}`}>
               {SITE.phone}
             </a>
           </p>

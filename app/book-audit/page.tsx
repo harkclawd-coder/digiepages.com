@@ -22,7 +22,7 @@ export default function BookAuditPage() {
       <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-24 md:px-8 lg:grid-cols-2">
         <div>
           <h2 className="text-lg font-semibold">What happens next</h2>
-          <ol className="mt-4 list-decimal space-y-3 pl-5 text-[15px] leading-relaxed text-muted">
+          <ol className="mt-4 list-decimal space-y-3 pl-5 text-base leading-relaxed text-muted md:text-[15px]">
             <li>We review what you sent.</li>
             <li>Our founder walks you through the results on a short call.</li>
             <li>You decide what to do next, with no obligation.</li>
@@ -33,18 +33,18 @@ export default function BookAuditPage() {
             </Button>
           </div>
         </div>
-        <aside className="text-[15px] leading-relaxed">
+        <aside className="text-base leading-relaxed md:text-[15px]">
           <h2 className="text-lg font-semibold">Prefer to talk now?</h2>
           <p className="mt-3 text-muted">Call or email and we will pick it up from here.</p>
           <h2 className="mt-10 text-lg font-semibold">Phone</h2>
           <p className="mt-3">
-            <a className="text-accent-text underline underline-offset-4" href={`tel:${SITE.phoneTel}`}>
+            <a className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-4" href={`tel:${SITE.phoneTel}`}>
               {SITE.phone}
             </a>
           </p>
           <h2 className="mt-10 text-lg font-semibold">Email</h2>
           <p className="mt-3">
-            <a className="text-accent-text underline underline-offset-4" href={`mailto:${SITE.email}`}>
+            <a className="inline-flex min-h-11 items-center break-all text-accent-text underline underline-offset-4" href={`mailto:${SITE.email}`}>
               {SITE.email}
             </a>
           </p>

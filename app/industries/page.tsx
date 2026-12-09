@@ -36,7 +36,7 @@ export default function IndustriesPage() {
                 </div>
                 <div>
                   <h2 className="text-xl font-semibold tracking-tight">{i.name}</h2>
-                  <p className="mt-2 text-[15px] text-muted">{i.summary}</p>
+                  <p className="mt-2 text-base text-muted md:text-[15px]">{i.summary}</p>
                 </div>
               </Link>
             </li>

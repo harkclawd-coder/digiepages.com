@@ -52,7 +52,7 @@ export function VisibilityCheck() {
                 <li key={c.id}>
                   <label
                     htmlFor={`${uid}-${c.id}`}
-                    className="flex cursor-pointer items-center gap-4 rounded-2xl px-4 py-4 transition-colors duration-300 hover:bg-surface-2"
+                    className="flex min-h-11 cursor-pointer items-center gap-4 rounded-2xl px-4 py-3 transition-colors duration-300 hover:bg-surface-2"
                   >
                     <input
                       id={`${uid}-${c.id}`}
@@ -77,7 +77,7 @@ export function VisibilityCheck() {
                         className={`transition-opacity duration-200 ${on ? "opacity-100" : "opacity-0"}`}
                       />
                     </span>
-                    <span className="text-[15px] leading-snug">{c.label}</span>
+                    <span className="text-base leading-snug md:text-[15px]">{c.label}</span>
                   </label>
                 </li>
               );
@@ -119,10 +119,10 @@ export function VisibilityCheck() {
             >
               Get a free audit
             </Link>
-            <p className="mt-3 text-sm text-muted">
+            <p className="mt-3 text-base text-muted md:text-sm">
               A quick self-check, not a full audit.
             </p>
-            <p className="mt-1 text-sm leading-snug text-muted">{AUDIT_NOTE}</p>
+            <p className="mt-1 text-base leading-snug text-muted md:text-sm">{AUDIT_NOTE}</p>
           </div>
         </div>
       </div>
