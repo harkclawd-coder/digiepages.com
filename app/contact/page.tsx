@@ -1,12 +1,12 @@
 import { AUDIT_NOTE, SITE } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/page-header";
-import { ContactForm } from "@/components/contact-form";
+import { MiniAuditForm } from "@/components/mini-audit-form";
 
 export const metadata = pageMetadata({
   title: "Contact",
   description:
-    "Contact DigiePages, a digital marketing agency in British Columbia. Call (604) 283-3919 about hyper-local, local, regional, or national marketing.",
+    "Request a free mini-audit from DigiePages, or call (604) 283-3919. A digital marketing agency in British Columbia.",
   path: "/contact",
 });
 
@@ -14,16 +14,30 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        title="Tell us about your business"
+        title="Request a free mini-audit"
         intro={AUDIT_NOTE}
         crumbs={[{ name: "Contact", href: "/contact" }]}
       />
       <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-24 md:px-8 lg:grid-cols-2">
         <div className="rounded-3xl border border-line bg-surface p-6 md:p-10">
-          <ContactForm />
+          <p className="mb-5 text-sm leading-relaxed text-muted">
+            Call{" "}
+            <a className="font-medium text-ink underline underline-offset-4" href={`tel:${SITE.phoneTel}`}>
+              {SITE.phone}
+            </a>{" "}
+            or email{" "}
+            <a className="font-medium text-ink underline underline-offset-4" href={`mailto:${SITE.email}`}>
+              {SITE.email}
+            </a>{" "}
+            if you would rather not use the form.
+          </p>
+          <MiniAuditForm />
         </div>
         <aside className="text-[15px] leading-relaxed">
-          <h2 className="text-lg font-semibold">Prefer email?</h2>
+          <p className="text-muted">
+            The form is for a free mini-audit. Call or email for anything else.
+          </p>
+          <h2 className="mt-10 text-lg font-semibold">Prefer email?</h2>
           <p className="mt-3">
             <a className="text-accent-text underline underline-offset-4" href={`mailto:${SITE.email}`}>
               {SITE.email}

@@ -19,7 +19,13 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
-  Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; img-src 'self' data: blob:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
+  # GoHighLevel mini-audit form on /contact. frame-src allows the form iframe
+  # (api.leadconnectorhq.com) and Cloudflare Turnstile (challenges.cloudflare.com).
+  # script-src allows form_embed.js (link.msgsndr.com), which only postMessages
+  # the iframe and injects an inline style already covered by style-src.
+  # connect-src, img-src, and style-src are unchanged: the parent page does not
+  # fetch, and the widget's API, image, and font requests stay inside the iframe.
+  Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; frame-src 'self' https://api.leadconnectorhq.com https://challenges.cloudflare.com; form-action 'self'; img-src 'self' data: blob:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://link.msgsndr.com; connect-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
   Cache-Control: public, max-age=0, must-revalidate
 
 # Content-hashed build output. Safe to cache for a year.
@@ -48,6 +54,10 @@
   X-Robots-Tag: noindex, follow
 
 /terms
+  X-Robots-Tag: noindex, follow
+
+# Post-submit thank-you page. Meta robots is also noindex. Not in the sitemap.
+/book-audit
   X-Robots-Tag: noindex, follow
 
 # Preview hostnames. Project name is digiepages-com. A different project name
