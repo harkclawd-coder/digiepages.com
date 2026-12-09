@@ -23,7 +23,7 @@ export function CtaBand({ title }: { title: string }) {
                 {SITE.cta}
               </Button>
             </div>
-            <p className="mt-3 max-w-[28ch] text-sm leading-snug text-paper/80">{AUDIT_NOTE}</p>
+            <p className="mt-3 max-w-[28ch] text-base leading-snug text-paper/80 md:text-sm">{AUDIT_NOTE}</p>
           </div>
         </div>
       </div>

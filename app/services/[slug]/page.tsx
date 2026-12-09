@@ -66,7 +66,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
       >
         <Button href="/contact" arrow>{SITE.cta}</Button>
         <Button href="/services" variant="ghost">All services</Button>
-        <p className="w-full text-sm leading-snug text-muted">{AUDIT_NOTE}</p>
+        <p className="w-full text-base leading-snug text-muted md:text-sm">{AUDIT_NOTE}</p>
       </PageHeader>
 
       <section className="border-y border-line bg-surface">
@@ -76,7 +76,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
           </h2>
           <ul className="grid gap-4 sm:grid-cols-2">
             {s.features.map((f) => (
-              <li key={f} className="flex gap-3 rounded-2xl border border-line bg-paper p-5 text-[15px]">
+              <li key={f} className="flex gap-3 rounded-2xl border border-line bg-paper p-5 text-base md:text-[15px]">
                 <Check size={20} weight="bold" className="mt-0.5 shrink-0 text-accent-text" />
                 {f}
               </li>
@@ -110,7 +110,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
             <li key={x.slug}>
               <Link
                 href={`/services/${x.slug}`}
-                className="inline-flex h-10 items-center rounded-full border border-line px-4 text-[15px] transition-colors duration-200 hover:border-ink"
+                className="inline-flex min-h-11 items-center rounded-full border border-line px-4 py-2 text-base transition-colors duration-200 hover:border-ink md:text-[15px]"
               >
                 {x.name}
               </Link>

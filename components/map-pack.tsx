@@ -41,7 +41,7 @@ export function MapPack() {
                 onClick={() => setActive(l.id)}
                 onMouseEnter={() => setActive(l.id)}
                 onFocus={() => setActive(l.id)}
-                className="absolute -translate-x-1/2 -translate-y-full"
+                className="absolute flex h-11 w-11 -translate-x-1/2 -translate-y-full items-center justify-center"
                 style={{ left: `${l.x}%`, top: `${l.y}%` }}
                 animate={reduce ? undefined : { scale: on ? 1.25 : 1, y: on ? -4 : 0 }}
                 transition={{ type: "spring", stiffness: 380, damping: 22 }}

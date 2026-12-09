@@ -36,6 +36,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-CA" className="antialiased">
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/plus-jakarta-sans/latin-variable.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="grain flex min-h-dvh flex-col">
         <script
           dangerouslySetInnerHTML={{

@@ -16,14 +16,14 @@ export function PageHeader({
       {crumbs && (
         <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
           <ol className="flex flex-wrap items-center gap-2">
-            <li><Link href="/" className="transition-colors duration-300 hover:text-ink">Home</Link></li>
+            <li><Link href="/" className="inline-flex min-h-11 min-w-11 items-center transition-colors duration-300 hover:text-ink">Home</Link></li>
             {crumbs.map((c, i) => (
               <li key={c.href} className="flex items-center gap-2">
                 <span aria-hidden="true" className="text-line">/</span>
                 {i === crumbs.length - 1 ? (
                   <span aria-current="page" className="text-ink">{c.name}</span>
                 ) : (
-                  <Link href={c.href} className="transition-colors duration-300 hover:text-ink">{c.name}</Link>
+                  <Link href={c.href} className="inline-flex min-h-11 min-w-11 items-center transition-colors duration-300 hover:text-ink">{c.name}</Link>
                 )}
               </li>
             ))}

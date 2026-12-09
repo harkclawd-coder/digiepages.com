@@ -38,7 +38,7 @@ export default function AboutPage() {
           {VALUE_POINTS.map((s) => (
             <div key={s.title} className="bg-surface p-6">
               <dt className="text-lg font-semibold tracking-tight">{s.title}</dt>
-              <dd className="mt-1 text-[15px] leading-relaxed text-muted">{s.body}</dd>
+              <dd className="mt-1 text-base leading-relaxed text-muted md:text-[15px]">{s.body}</dd>
             </div>
           ))}
         </dl>

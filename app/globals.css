@@ -86,6 +86,20 @@ html {
   scroll-padding-top: 6rem;
 }
 
+/* Body copy that is 15px on larger screens stays at least 16px on phones,
+   so iOS does not zoom and the text stays readable. */
+@media (max-width: 767px) {
+  .text-\[15px\] {
+    font-size: 1rem;
+  }
+}
+
+input,
+textarea,
+select {
+  font-size: 1rem;
+}
+
 body {
   background: var(--paper);
   color: var(--ink);

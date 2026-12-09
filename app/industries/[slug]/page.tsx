@@ -49,7 +49,7 @@ export default async function IndustryPage(props: PageProps<"/industries/[slug]"
         ]}
       >
         <Button href="/contact" arrow>{SITE.cta}</Button>
-        <p className="w-full text-sm leading-snug text-muted">{AUDIT_NOTE}</p>
+        <p className="w-full text-base leading-snug text-muted md:text-sm">{AUDIT_NOTE}</p>
       </PageHeader>
 
       <section className="border-y border-line bg-surface">
@@ -59,7 +59,7 @@ export default async function IndustryPage(props: PageProps<"/industries/[slug]"
           </h2>
           <ul className="grid gap-4">
             {ind.challenges.map((c) => (
-              <li key={c} className="flex gap-3 rounded-2xl border border-line bg-paper p-5 text-[15px]">
+              <li key={c} className="flex gap-3 rounded-2xl border border-line bg-paper p-5 text-base md:text-[15px]">
                 <WarningCircle size={20} weight="fill" className="mt-0.5 shrink-0 text-accent-text" />
                 {c}
               </li>

@@ -6,9 +6,9 @@ export function Logo() {
       <Image
         src="/digiepages-logo.svg"
         alt="DigiePages"
-        width={40}
-        height={40}
-        priority
+        width={68}
+        height={68}
+        loading="eager"
         className="logo-oval-art"
       />
     </span>

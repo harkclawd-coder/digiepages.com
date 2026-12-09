@@ -52,16 +52,14 @@ export default function Home() {
             and phone systems that turn nearby searches into calls.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <div className="flex items-center gap-2">
+            <a href={`tel:${SITE.phoneTel}`} className="inline-flex min-h-11 items-center gap-2 text-lg font-medium text-ink">
               <Phone size={18} className="text-accent-text" />
-              <a href={`tel:${SITE.phoneTel}`} className="text-lg font-medium underline underline-offset-4 text-ink">
-                {SITE.phone}
-              </a>
-            </div>
+              <span className="underline underline-offset-4">{SITE.phone}</span>
+            </a>
             <Button href="/contact" arrow>{SITE.cta}</Button>
             <Button href="/services" variant="ghost">Explore services</Button>
           </div>
-          <p className="mt-3 max-w-[46ch] text-sm leading-snug text-muted">{AUDIT_NOTE}</p>
+          <p className="mt-3 max-w-[46ch] text-base leading-snug text-muted md:text-sm">{AUDIT_NOTE}</p>
         </div>
         <Reveal delay={0.1} blur>
           <MapPack />
@@ -73,7 +71,7 @@ export default function Home() {
           {VALUE_POINTS.map((s) => (
             <div key={s.title} className="py-10 md:px-10 md:first:pl-0 md:last:pr-0">
               <dt className="text-xl font-semibold tracking-tight">{s.title}</dt>
-              <dd className="mt-2 text-[15px] leading-relaxed text-muted">{s.body}</dd>
+              <dd className="mt-2 text-base leading-relaxed text-muted md:text-[15px]">{s.body}</dd>
             </div>
           ))}
         </dl>
@@ -106,7 +104,7 @@ export default function Home() {
                       <ArrowUpRight size={18} weight="bold" />
                     </span>
                   </div>
-                  <div className={i === 2 ? "md:flex md:items-end md:justify-between md:gap-16" : ""}>
+                  <div className={i === 2 ? "lg:flex lg:items-end lg:justify-between lg:gap-16" : ""}>
                     <div className="max-w-[46ch]">
                       <h3 className="text-2xl font-semibold tracking-tight md:text-[1.75rem]">
                         {s.name}
@@ -114,7 +112,7 @@ export default function Home() {
                       <p className="mt-3 leading-relaxed text-muted">{s.summary}</p>
                     </div>
                     {i === 2 && (
-                      <ul className="mt-8 grid gap-3 text-[15px] md:mt-0 md:min-w-[24rem]">
+                      <ul className="mt-8 grid gap-3 text-base md:text-[15px] lg:mt-0 lg:min-w-0 lg:max-w-md lg:shrink-0">
                         {s.features.map((f) => (
                           <li key={f} className="border-t border-line pt-3 text-muted">
                             {f}
@@ -168,7 +166,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-surface-2 bg-white/60 backdrop-blur-[2px]">
+      <section className="overflow-x-clip border-y border-line bg-surface-2 bg-white/60 backdrop-blur-[2px]">
         <div className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-28">
           <Reveal blur>
             <h2 className="max-w-[22ch] text-balance text-[2.1rem] font-semibold leading-tight tracking-[-0.035em] md:text-[3.5rem]">
@@ -227,7 +225,7 @@ export default function Home() {
               >
                 {SITE.cta}
               </Link>
-              <p className="mt-3 max-w-[40ch] text-sm leading-snug text-paper/80">{AUDIT_NOTE}</p>
+              <p className="mt-3 max-w-[40ch] text-base leading-snug text-paper/80 md:text-sm">{AUDIT_NOTE}</p>
             </div>
           </div>
         </div>
